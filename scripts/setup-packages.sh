@@ -43,6 +43,7 @@ ZYPPER_PACKAGES=(
   postgresql-server
   postgresql18-pgvector
   power-profiles-daemon
+  protontricks
   ripgrep
   ruby
   rust
