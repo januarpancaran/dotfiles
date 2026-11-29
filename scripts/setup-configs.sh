@@ -10,10 +10,10 @@ copy_configs() {
     MangoHud
     fastfetch
     ghostty
-    hypr
     mpv
     noctalia
     starship
+    umbriel
   )
 
   # Home files to copy to ~/

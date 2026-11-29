@@ -35,7 +35,6 @@ ZYPPER_PACKAGES=(
   mariadb
   mpv
   neovim
-  noctalia
   obs-studio
   papers
   polkit-gnome
@@ -124,4 +123,8 @@ install_opi_packages() {
     echo "The following opi packages failed to install:"
     printf '%s\n' "${failed_packages[@]}"
   fi
+}
+
+install_obs_packages() {
+  setup_umbriel
 }

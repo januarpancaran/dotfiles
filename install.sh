@@ -11,7 +11,7 @@ source "$SCRIPTS_DIR/setup-brave.sh"
 source "$SCRIPTS_DIR/setup-tela-icons.sh"
 source "$SCRIPTS_DIR/setup-jetbrains-font.sh"
 source "$SCRIPTS_DIR/setup-dracula-gtk4.sh"
-source "$SCRIPTS_DIR/setup-hyprland.sh"
+source "$SCRIPTS_DIR/setup-umbriel.sh"
 source "$SCRIPTS_DIR/setup-services.sh"
 source "$SCRIPTS_DIR/setup-groups.sh"
 source "$SCRIPTS_DIR/setup-dns.sh"
@@ -34,6 +34,7 @@ print_summary() {
   echo ""
   echo "✓ System packages installed"
   echo "✓ Third-party packages installed"
+  echo "✓ Compositor installed"
   echo "✓ System services enabled"
   echo "✓ User groups configured"
   echo "✓ Configuration files copied"
@@ -77,7 +78,7 @@ main() {
   setup_jetbrains_font
 
   echo ""
-  setup_hyprland
+  install_obs_packages
 
   echo ""
   enable_services

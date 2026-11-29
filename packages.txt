@@ -81,3 +81,6 @@ dracula
 onlyoffice
 spotify
 zotero
+
+# Obs
+umbriel-git
