@@ -45,6 +45,7 @@ ZYPPER_PACKAGES=(
   power-profiles-daemon
   ripgrep
   ruby
+  rust
   slurp
   socat
   starship
