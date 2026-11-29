@@ -52,6 +52,7 @@ add_repo() {
   local name="$1"
   local url="$2"
   "$SUDO_CMD" zypper addrepo --refresh --name "$name" "$url"
+  "$SUDO_CMD" zypper --gpg-auto-import-keys refresh "$name"
 }
 
 link_file() {

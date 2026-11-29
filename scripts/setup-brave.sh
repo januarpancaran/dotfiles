@@ -7,11 +7,17 @@ setup_brave() {
     echo "Brave repository already exists, skipping..."
   else
     echo "Adding Brave repository..."
-    add_repo brave-browser https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+    if ! add_repo brave-browser https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo; then
+      echo "Failed to add brave repository"
+      return 1
+    fi
   fi
 
   echo "Installing brave-origin package..."
-  install_cmd brave-origin
+  if ! install_cmd brave-origin; then
+    echo "Failed to install brave origin"
+    return 1
+  fi
 
   echo "Brave browser installed successfully"
 }

@@ -9,14 +9,10 @@ setup_umbriel() {
   if "$SUDO_CMD" zypper lr | grep -q "$repo_name"; then
     echo "Noctalia repository already exists, skipping..."
   else
-    echo "Adding Noctalia OBS repository..."
-    "$SUDO_CMD" zypper addrepo \
-      --refresh \
-      --name Noctalia \
-      "$repo_url" || {
+    if ! add_repo Noctalia "$repo_url"; then
       echo "Failed to add Noctalia repository"
       return 1
-    }
+    fi
   fi
 
   echo "Refreshing repositories..."
