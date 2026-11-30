@@ -1,2 +1,0 @@
-# Deprecated package list.
-# The Arch installer reads packages-arch.txt; maintain the package list there.
