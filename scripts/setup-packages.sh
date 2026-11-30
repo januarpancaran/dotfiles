@@ -2,14 +2,15 @@
 
 ARCH_PACKAGES=(
   7zip
-  aspnet-targeting-pack
-  aspnet-runtime
   alsa-firmware
   alsa-utils
+  aspnet-runtime
+  aspnet-targeting-pack
+  bat
   bibata-cursor-theme
-  brave-origin-bin
   bluez
   bluez-utils
+  brave-origin-bin
   chafa
   curl
   discord
@@ -21,8 +22,8 @@ ARCH_PACKAGES=(
   fastfetch
   fd
   ffmpeg
-  fontconfig
   ffmpegthumbnailer
+  fontconfig
   fzf
   gamemode
   gdm
@@ -35,6 +36,7 @@ ARCH_PACKAGES=(
   grim
   imagemagick
   jdk-openjdk
+  less
   libnotify
   loupe
   mangohud
@@ -63,19 +65,20 @@ ARCH_PACKAGES=(
   spotify-launcher
   starship
   steam
+  tela-circle-icon-theme-nord
   telegram-desktop
   trash-cli
   tree
-  tela-circle-icon-theme-nord
   ttf-jetbrains-mono-nerd
-  umbriel-git
+  umbriel
   unrar
   unzip
+  wireplumber
   wl-clipboard
   wl-mirror
-  wireplumber
   wlsunset
   xclip
+  xdg-desktop-portal-umbriel
   xsel
   yazi
   zed
