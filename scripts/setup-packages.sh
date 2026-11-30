@@ -34,6 +34,7 @@ ARCH_PACKAGES=(
   gnome-keyring
   go
   grim
+  htop
   imagemagick
   jdk-openjdk
   less
