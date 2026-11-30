@@ -3,14 +3,6 @@
 setup_zram() {
   echo "Configuring ZRAM..."
 
-  if ! cmd_exists zramctl; then
-    echo "zramctl not found. Installing zram-generator..."
-    install_cmd zram-generator || {
-      echo "Failed to install zram-generator"
-      return 1
-    }
-  fi
-
   echo "Creating ZRAM configuration..."
   "$SUDO_CMD" tee /etc/systemd/zram-generator.conf > /dev/null <<'EOF'
 [zram0]
@@ -26,11 +18,13 @@ EOF
   echo "  - Compression: zstd"
   echo "  - Priority: 100"
   echo ""
+  echo "Reloading systemd to discover the generated ZRAM unit..."
+  "$SUDO_CMD" systemctl daemon-reload
   echo "Enabling ZRAM service..."
 
   if enable_zram_service; then
-    echo "ZRAM is now active"
+    echo "ZRAM service is enabled and will start after reboot"
   else
-    echo "ZRAM service will start on next boot"
+    echo "ZRAM service could not be enabled; check the warning above"
   fi
 }

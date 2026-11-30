@@ -6,7 +6,9 @@ cmd_exists() {
 
 SUDO_CMD=""
 
-if cmd_exists doas; then
+if cmd_exists sudo; then
+  SUDO_CMD="sudo"
+elif cmd_exists doas; then
   SUDO_CMD="doas"
 else
   SUDO_CMD="sudo"
@@ -24,35 +26,39 @@ set_local_dir() {
 
 backup_dir() {
   local dir="$1"
-  [ -d "$dir" ] && mv -v "$dir" "${dir}.bak.$(date +%Y%m%d_%H%M%S)"
+  if [ -e "$dir" ] || [ -L "$dir" ]; then
+    mv -v "$dir" "${dir}.bak.$(date +%Y%m%d_%H%M%S)"
+  fi
 }
 
 backup_file() {
   local file="$1"
-  [ -f "$file" ] && mv -v "$file" "${file}.bak.$(date +%Y%m%d_%H%M%S)"
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    mv -v "$file" "${file}.bak.$(date +%Y%m%d_%H%M%S)"
+  fi
+}
+
+get_aur_helper() {
+  if cmd_exists paru; then
+    printf '%s\n' paru
+  elif cmd_exists yay; then
+    printf '%s\n' yay
+  else
+    echo "No supported AUR helper found. Install paru or yay before running this installer." >&2
+    return 1
+  fi
 }
 
 install_cmd() {
-  "$SUDO_CMD" zypper --no-refresh install -y --auto-agree-with-licenses "$@"
-}
-
-update_cmd() {
-  "$SUDO_CMD" zypper refresh
+  local aur_helper
+  aur_helper="$(get_aur_helper)" || return 1
+  "$aur_helper" -S --needed --noconfirm "$@"
 }
 
 delete_cmd() {
-  "$SUDO_CMD" zypper remove -y "$@"
-}
-
-opi_cmd() {
-  opi "$@"
-}
-
-add_repo() {
-  local name="$1"
-  local url="$2"
-  "$SUDO_CMD" zypper addrepo --refresh --name "$name" "$url"
-  "$SUDO_CMD" zypper --gpg-auto-import-keys refresh "$name"
+  local aur_helper
+  aur_helper="$(get_aur_helper)" || return 1
+  "$aur_helper" -Rns --noconfirm "$@"
 }
 
 link_file() {
@@ -61,7 +67,8 @@ link_file() {
 }
 
 add_group() {
-  "$SUDO_CMD" usermod -aG "$1" $USER
+  local username="${USER:-$(id -un)}"
+  "$SUDO_CMD" usermod -aG "$1" "$username"
 }
 
 enable_service() {
@@ -72,7 +79,8 @@ user_choice() {
   local label="$1"
   shift
 
-  read -rp "Install optional ${label}? [y/N] " choice
+  local choice=""
+  read -rp "Install optional ${label}? [y/N] " choice || true
 
   case "$choice" in
   [Yy]*)
@@ -86,12 +94,13 @@ user_choice() {
 }
 
 change_shell() {
-  if [ "$SHELL" = "$(command -v zsh)" ]; then
+  if [ "${SHELL:-}" = "$(command -v zsh)" ]; then
     echo "Shell is already zsh"
     return 0
   fi
 
-  read -rp "Change shell to zsh? [y/N] " shell_choice
+  local shell_choice=""
+  read -rp "Change shell to zsh? [y/N] " shell_choice || true
 
   case "$shell_choice" in
   [Yy]*)

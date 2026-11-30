@@ -1,132 +1,96 @@
 #!/bin/bash
 
-ZYPPER_PACKAGES=(
+ARCH_PACKAGES=(
   7zip
-  ImageMagick
-  ProtonPlus
-  bat
+  aspnet-targeting-pack
+  aspnet-runtime
+  alsa-firmware
+  alsa-utils
+  bibata-cursor-theme
+  brave-origin-bin
+  bluez
+  bluez-utils
   chafa
+  curl
   discord
   docker
   docker-compose
-  docker-compose-switch
+  dotnet-runtime
+  dotnet-sdk
+  dracula-gtk-theme
   fastfetch
   fd
-  fetchmsttfonts
+  ffmpeg
+  fontconfig
   ffmpegthumbnailer
   fzf
   gamemode
   gdm
-  gh
   ghostty
   git
+  github-cli
   gnome-control-center
   gnome-keyring
   go
-  google-noto-coloremoji-fonts
-  google-noto-fonts
-  google-noto-sans-cjk-fonts
   grim
-  htop
-  java-27-openjdk-devel
-  libnotify-tools
+  imagemagick
+  jdk-openjdk
+  libnotify
   loupe
   mangohud
-  mariadb
   mpv
   neovim
+  networkmanager
+  noctalia
+  noto-fonts
+  noto-fonts-cjk
+  noto-fonts-emoji
   obs-studio
+  onlyoffice-bin
   papers
-  polkit-gnome
-  postgresql
-  postgresql-contrib
-  postgresql-server
-  postgresql18-pgvector
+  pipewire
+  pipewire-alsa
+  pipewire-pulse
   power-profiles-daemon
+  protonplus
   protontricks
+  resvg
   ripgrep
   ruby
   rust
   slurp
   socat
+  spotify-launcher
   starship
   steam
-  systemd-resolved
   telegram-desktop
   trash-cli
   tree
+  tela-circle-icon-theme-nord
+  ttf-jetbrains-mono-nerd
+  umbriel-git
   unrar
+  unzip
   wl-clipboard
   wl-mirror
+  wireplumber
   wlsunset
+  xclip
+  xsel
   yazi
   zed
+  zig
+  zip
+  zotero
   zoxide
   zram-generator
   zsh
 )
 
-OPI_PACKAGES=(
-  bibata
-  codecs
-  dotnet
-  dracula
-  onlyoffice
-  spotify
-  zotero
-)
+install_arch_packages() {
+  local aur_helper
+  aur_helper="$(get_aur_helper)" || return 1
 
-install_zypper_packages() {
-  echo "Installing zypper packages..."
-  echo "This may take a while..."
-
-  local failed_packages=()
-
-  for package in "${ZYPPER_PACKAGES[@]}"; do
-    echo "Installing $package..."
-    if ! install_cmd "$package"; then
-      echo "Warning: Failed to install $package"
-      failed_packages+=("$package")
-    fi
-  done
-
-  if [ ${#failed_packages[@]} -gt 0 ]; then
-    echo ""
-    echo "The following packages failed to install:"
-    printf '%s\n' "${failed_packages[@]}"
-    echo ""
-    echo "You may need to verify package names with: zypper search <package>"
-  fi
-}
-
-install_opi_packages() {
-  if ! cmd_exists opi; then
-    echo "opi not found. Installing opi..."
-    install_cmd opi || {
-      echo "Failed to install opi. Skipping opi packages."
-      return 1
-    }
-  fi
-
-  echo "Installing opi packages..."
-
-  local failed_packages=()
-
-  for package in "${OPI_PACKAGES[@]}"; do
-    echo "Installing $package via opi..."
-    if ! opi_cmd "$package"; then
-      echo "Warning: Failed to install $package"
-      failed_packages+=("$package")
-    fi
-  done
-
-  if [ ${#failed_packages[@]} -gt 0 ]; then
-    echo ""
-    echo "The following opi packages failed to install:"
-    printf '%s\n' "${failed_packages[@]}"
-  fi
-}
-
-install_obs_packages() {
-  setup_umbriel
+  echo "Installing Arch packages using $aur_helper..."
+  "$aur_helper" -Syu --needed --noconfirm "${ARCH_PACKAGES[@]}"
 }

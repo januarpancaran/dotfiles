@@ -1,129 +1,60 @@
-# Quick Start Guide
+# Quick Start
 
-## Installation in One Command
+## Before installing
+
+On Arch Linux, first ensure that:
+
+- `multilib` is enabled
+- CachyOS repositories are installed and configured
+- `paru` or `yay` is installed
+- You have `sudo` access and an internet connection
+
+The installer assumes these prerequisites are already in place; it does not install or configure them.
+
+## Install
 
 ```bash
-cd ~/Documents/github/dotfiles && ./install.sh
+cd ~/Documents/github/dotfiles
+./install.sh
 ```
 
-## What to Expect
+The script installs the packages listed in the `ARCH_PACKAGES` array in `scripts/setup-packages.sh`, including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the included configuration, enables system services and PipeWire user services, configures the `docker` group, and prompts for optional Cloudflare DNS, ZRAM, and changing the login shell to zsh. It uses the existing AUR helper to update the system and install packages. Services are enabled but not started; reboot afterward.
 
-The script will:
-1. ✅ Refresh package repositories
-2. ✅ Install ~60+ packages (this takes the longest)
-3. ✅ Setup Dracula GTK theme with custom settings
-4. ✅ Setup Brave browser from official repository
-5. ✅ Install Tela nord icon theme
-6. ✅ Install JetBrains Mono Nerd Font
-7. ✅ Install Hyprland compositor
-8. ✅ Enable system services and set graphical boot target
-9. ✅ Add you to the docker group
-10. ✅ Copy config files (with backups)
-11. ❓ Ask if you want Cloudflare DNS (optional)
-12. ❓ Ask if you want ZRAM (optional)
-13. ❓ Ask if you want to change shell to zsh (optional)
+## Optional DNS setup
 
-## Post-Installation (IMPORTANT!)
+When prompted, the DNS setup writes `cloudflare.conf`, creates `/etc/NetworkManager/conf.d/10-dns.conf` with `dns=systemd-resolved` and `rc-manager=symlink`, links `/etc/resolv.conf` to the systemd-resolved stub, and restarts NetworkManager. Verify with:
 
 ```bash
-# 1. LOGOUT AND LOGIN for group changes
-logout
-
-# 2. After logging back in, source your shell config
-source ~/.zshrc    # if you use zsh
-source ~/.bashrc   # if you use bash
-
-# 3. Verify ZRAM (if you enabled it)
-swapon --show
-
-# 4. Verify DNS (if you configured it)
 resolvectl status
 ```
 
-## If Something Fails
+## After installation
 
-The script continues even if individual packages fail. Check the warnings:
+Log out and back in for the docker group change (and any shell change) to take effect. If you enabled ZRAM, verify it with:
 
 ```bash
-# Search for correct package name
-zypper search <package-name>
-
-# Install manually
-sudo zypper install <package-name>
+swapon --show
 ```
 
-## Run Specific Parts Only
+## Run individual setup steps
 
 ```bash
-# Just install packages
+# Install the packages from setup-packages.sh
 source scripts/utils.sh
 source scripts/setup-packages.sh
-install_zypper_packages
+install_arch_packages
 
-# Just install Hyprland
-./scripts/setup-hyprland.sh
-
-# Just copy configs
+# Copy configs
 source scripts/setup-configs.sh
 copy_configs
 
-# Just setup DNS
+# Configure DNS
 source scripts/setup-dns.sh
 setup_cloudflare_dns
 
-# Just setup ZRAM
+# Configure ZRAM
 source scripts/setup-zram.sh
 setup_zram
 ```
 
-## Backups
-
-All existing configs are automatically backed up:
-- Format: `filename.bak.YYYYMMDD_HHMMSS`
-- Location: Same directory as original file
-
-## Common Issues
-
-### Compositor not starting
-**Solution**: Make sure you logged out and back in
-```bash
-systemctl status gdm
-```
-
-### Font not showing in terminal
-**Solution**: Update font cache
-```bash
-fc-cache -fv
-fc-list | grep JetBrains
-```
-
-### Noctalia screen mirror plugin wrong
-**Solution**: Check which compositor you chose. The plugin is automatically configured based on your selection.
-
-### Package not found
-**Solution**: Search for the correct name
-```bash
-zypper search <package>
-```
-
-### Service failed to enable
-**Solution**: Install the package providing the service
-```bash
-sudo zypper install <service-package>
-```
-
-### Permission denied
-**Solution**: Make sure scripts are executable
-```bash
-chmod +x install.sh scripts/*.sh
-```
-
-## Customization
-
-To add more packages, edit the arrays in `scripts/setup-packages.sh`:
-- `ZYPPER_PACKAGES` - Official repos
-- `OPI_PACKAGES` - Third-party repos
-
-## Need Help?
-
-Check the full [README.md](README.md) for detailed documentation.
+Package selection is maintained in the `ARCH_PACKAGES` array in `scripts/setup-packages.sh`. Existing configs are backed up with a `.bak.YYYYMMDD_HHMMSS` suffix before replacement. See [README.md](README.md) for details.

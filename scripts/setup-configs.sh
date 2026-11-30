@@ -8,6 +8,8 @@ copy_configs() {
   # Config directories to copy to ~/.config
   local -a conf_dirs=(
     MangoHud
+    dxvk
+    environment.d
     fastfetch
     ghostty
     mpv

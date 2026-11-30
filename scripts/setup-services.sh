@@ -1,16 +1,16 @@
 #!/bin/bash
 
 SERVICES=(
+  bluetooth
   docker
   gdm
-  mariadb
-  postgresql
+  NetworkManager
   power-profiles-daemon
   systemd-resolved
 )
 
 enable_services() {
-  echo "Enabling and starting services..."
+  echo "Enabling services..."
 
   local failed_services=()
 
@@ -37,9 +37,27 @@ enable_services() {
   fi
 }
 
+enable_user_services() {
+  echo "Enabling PipeWire user services..."
+
+  local failed_services=()
+  local service
+  for service in pipewire.service pipewire-pulse.service wireplumber.service; do
+    if ! systemctl --user enable "$service"; then
+      echo "Warning: Failed to enable user service $service"
+      failed_services+=("$service")
+    fi
+  done
+
+  if [ ${#failed_services[@]} -gt 0 ]; then
+    echo "The following user services failed to enable:"
+    printf '%s\n' "${failed_services[@]}"
+  fi
+}
+
 enable_zram_service() {
   echo "Enabling ZRAM service..."
-  if ! enable_service systemd-zram-setup@zram0; then
+  if ! "$SUDO_CMD" systemctl enable systemd-zram-setup@zram0; then
     echo "Warning: Failed to enable ZRAM service"
     echo "Make sure zram-generator is installed and configured"
     return 1

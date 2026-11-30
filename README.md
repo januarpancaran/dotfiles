@@ -1,301 +1,75 @@
-# Dotfiles Installation Script
+# Dotfiles Installer
 
-Automated installation script for openSUSE Tumbleweed dotfiles and system configuration.
-
-## Features
-
-- **Automated Package Installation**: Installs essential packages
-  - Official openSUSE packages via `zypper`
-  - Third-party packages via `opi`
-  - Brave browser from official repository
-- **Hyprland Compositor**: Wayland compositor with Lua configuration
-- **Theme & Font Setup**:
-  - Tela nord icon theme
-  - JetBrains Mono Nerd Font
-  - Dracula GTK-4 theme for Nautilus
-- **System Configuration**:
-  - Cloudflare Family DNS with DNS-over-TLS (optional)
-  - ZRAM swap configuration (optional)
-  - Systemd services management
-  - User groups configuration
-  - Graphical boot target
-- **Dotfiles Management**: Copies configurations with automatic backups
-- **Modular Design**: Easy to maintain and customize
+Installer and desktop configuration scripts for Arch Linux.
 
 ## Prerequisites
 
-- openSUSE Tumbleweed
-- `sudo` or `doas` access
-- Internet connection
+Prepare the system before running the installer. These steps are intentionally **not** performed by the installer:
 
-## Installation
+- Arch Linux with the `multilib` repository enabled
+- CachyOS repositories installed and configured
+- An AUR helper installed: `paru` or `yay`
+- `sudo` access and an internet connection
 
-### Quick Start
+The installer uses the available AUR helper to install the package array defined directly in `scripts/setup-packages.sh`. The array includes packages from the configured repositories and the AUR. The helper performs a full system upgrade as part of installation.
+
+## Install
 
 ```bash
 cd ~/Documents/github/dotfiles
 ./install.sh
 ```
 
-### What Gets Installed
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `docker` group, copies dotfiles with backups, and offers optional Cloudflare DNS and ZRAM setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
-#### System Packages (via zypper)
-- Development tools: git, gh, neovim, docker, go, ruby
-- Terminal utilities: fastfetch, bat, fzf, ripgrep, zoxide, starship, zsh
-- Multimedia: mpv, obs-studio, mangohud, gamemode
-- Desktop: gdm, gnome-control-center, loupe, papers
-- Fonts: google-noto-*, fetchmsttfonts
-- Wayland tools: grim, slurp, wl-clipboard, wl-mirror, wlsunset
-- Database: mariadb, postgresql
-- And more...
+## Package list
 
-#### Third-party Packages (via opi)
-- Bibata cursor theme
-- Multimedia codecs
-- .NET SDK
-- Dracula theme
-- OnlyOffice
-- Spotify
-- VS Code
-- Zotero
+Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection. PostgreSQL and MariaDB are not installed or enabled.
 
-#### Themes & Fonts
-- Tela nord icon theme (from GitHub)
-- JetBrains Mono Nerd Font (from GitHub releases)
-- Dracula GTK theme with custom settings
-  - GTK-3.0 and GTK-4.0 settings.ini (Bibata cursor, Tela icons, dark theme)
-  - Dracula GTK-4 theme symlinks for Nautilus
+The installer does not configure multilib or CachyOS repositories and does not install an AUR helper. Make sure all prerequisites are ready first.
 
-#### Compositor
-**Hyprland**:
-- hyprland, hyprland-guiutils, hyprland-devel
-- xdg-desktop-portal-hyprland
-- Noctalia (from Tumbleweed repo)
-- Noctalia plugin: profidev/hypr-screen-mirror
+## Optional setup
 
-#### System Services
-Automatically enabled:
-- docker
-- gdm
-- mariadb
-- postgresql
-- power-profiles-daemon
-- systemd-resolved
-- systemd-zram-setup@zram0 (if ZRAM is configured)
+### Cloudflare DNS
 
-Default boot target set to: `graphical.target`
-
-#### User Groups
-- docker
-
-#### Configuration Files
-Copied to `~/.config/`:
-- MangoHud
-- fastfetch
-- ghostty
-- hypr
-- mpv
-- noctalia
-- starship
-
-Copied to `~/`:
-- .bashrc
-- .ideavimrc
-- .vimrc
-- .zshrc
-
-## Optional Configurations
-
-During installation, you'll be prompted for:
-
-### 1. Cloudflare DNS Configuration (Optional)
-Configures Cloudflare Family DNS (1.1.1.3) with:
-- DNS-over-TLS encryption
-- Malware blocking
-- Adult content filtering
-- Automatic fallback configuration
-
-**Files modified**:
-- `/etc/systemd/resolved.conf.d/cloudflare.conf`
-- `/etc/NetworkManager/conf.d/dns.conf`
-- `/etc/sysconfig/network/config`
-- `/etc/resolv.conf`
-
-### 2. ZRAM Configuration (Optional)
-Configures compressed swap in RAM:
-- Size: 50% of physical RAM
-- Compression: zstd
-- Priority: 100
-
-**File created**: `/etc/systemd/zram-generator.conf`
-
-### 3. Shell Change (Optional)
-Option to change default shell to zsh.
-
-## Script Structure
-
-```
-dotfiles/
-├── install.sh                    # Main orchestrator
-├── hypr/                         # Hyprland configuration
-├── noctalia/                     # Noctalia configuration
-└── scripts/
-    ├── utils.sh                  # Core utilities
-    ├── setup-packages.sh         # Package installation
-    ├── setup-brave.sh            # Brave browser setup
-    ├── setup-tela-icons.sh       # Tela icon theme
-    ├── setup-jetbrains-font.sh   # JetBrains Mono Nerd Font
-    ├── setup-dracula-gtk4.sh     # Dracula GTK-4 symlinks
-    ├── setup-hyprland.sh         # Hyprland compositor
-    ├── setup-services.sh         # Systemd services
-    ├── setup-groups.sh           # User groups
-    ├── setup-dns.sh              # DNS configuration
-    ├── setup-zram.sh             # ZRAM configuration
-    └── setup-configs.sh          # Dotfiles copying
-```
-
-## Post-Installation
-
-After installation completes:
-
-1. **Logout and login** for group changes to take effect
-2. **Verify ZRAM** (if enabled):
-   ```bash
-   swapon --show
-   ```
-3. **Verify DNS** (if configured):
-   ```bash
-   resolvectl status
-   ```
-4. **Source your shell config**:
-   ```bash
-   # For bash
-   source ~/.bashrc
-   
-   # For zsh
-   source ~/.zshrc
-   ```
-
-## Backup Strategy
-
-The script automatically backs up existing configuration files before overwriting:
-- Backups are created with timestamp: `filename.bak.YYYYMMDD_HHMMSS`
-- Both files and directories are backed up
-- Backups are never overwritten
-
-## Troubleshooting
-
-### Package Installation Failures
-Some packages may fail to install. If this happens:
+The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with the configured Cloudflare DNS-over-TLS servers, then runs the following NetworkManager setup:
 
 ```bash
-# Search for the correct package name
-zypper search <package-name>
-
-# Install manually
-sudo zypper install <correct-package-name>
+sudo mkdir -p /etc/NetworkManager/conf.d
+printf '[main]\ndns=systemd-resolved\nrc-manager=symlink\n' | sudo tee /etc/NetworkManager/conf.d/10-dns.conf
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+sudo systemctl restart NetworkManager
 ```
 
-### Service Enablement Failures
-If a service fails to enable, check if the package is installed:
+The installer applies the equivalent commands through its `sudo`/`doas` helper. `systemd-resolved` is enabled by the service setup. Check the active resolver with:
 
 ```bash
-systemctl status <service-name>
-sudo zypper install <package-providing-service>
+resolvectl status
 ```
 
-### Font Not Showing Up
-After font installation, update font cache:
+### ZRAM
+
+The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a zstd-compressed device sized to half of physical RAM, then enables the generated ZRAM service. Verify it with:
 
 ```bash
-fc-cache -fv
+swapon --show
 ```
 
-### Compositor Not Starting
-Make sure you logged out and back in after installation. Check if GDM is running:
+## Configuration and backups
 
-```bash
-systemctl status gdm
-```
+The installer copies configuration files into `~/.config/` and selected dotfiles into `~/`. Existing files or directories are backed up with a `.bak.YYYYMMDD_HHMMSS` suffix before being replaced.
 
-## Manual Installation Steps
+## Script layout
 
-If you prefer to run steps individually:
+- `install.sh` — main installer
+- `scripts/setup-packages.sh` — package array and installation using `paru` or `yay`
+- `scripts/setup-services.sh` — enables system and user services
+- `scripts/setup-groups.sh` — configures user groups
+- `scripts/setup-dns.sh` — optional Cloudflare DNS configuration
+- `scripts/setup-zram.sh` — optional ZRAM configuration
+- `scripts/setup-configs.sh` — copies dotfiles
+- `scripts/setup-dracula-gtk4.sh` — Dracula GTK configuration
 
-```bash
-cd ~/Documents/github/dotfiles
+## After installation
 
-# 1. Update system
-sudo zypper refresh
-
-# 2. Install packages
-source scripts/utils.sh
-source scripts/setup-packages.sh
-install_zypper_packages
-install_opi_packages
-
-# 3. Setup themes and fonts
-./scripts/setup-dracula-gtk4.sh
-./scripts/setup-tela-icons.sh
-./scripts/setup-jetbrains-font.sh
-
-# 4. Setup Brave
-./scripts/setup-brave.sh
-
-# 5. Install Hyprland compositor
-./scripts/setup-hyprland.sh
-
-# 6. Enable services
-source scripts/setup-services.sh
-enable_services
-
-# 7. Add user to groups
-source scripts/setup-groups.sh
-add_user_groups
-
-# 8. Copy configs
-source scripts/setup-configs.sh
-copy_configs
-
-# 9. Optional: Configure DNS
-source scripts/setup-dns.sh
-setup_cloudflare_dns
-
-# 10. Optional: Configure ZRAM
-source scripts/setup-zram.sh
-setup_zram
-```
-
-## Customization
-
-### Adding Packages
-Add packages to the arrays in `scripts/setup-packages.sh`:
-- `ZYPPER_PACKAGES` - Official openSUSE packages
-- `OPI_PACKAGES` - Third-party packages
-
-### Modifying Configurations
-Edit the respective script in `scripts/` directory.
-
-### Adding New Setup Scripts
-1. Create new script in `scripts/` directory
-2. Source it in `install.sh`
-3. Call the setup function in `main()`
-
-## Safety Features
-
-- **Error handling**: `set -euo pipefail` for strict error checking
-- **Backup before overwrite**: All existing configs are backed up
-- **Non-destructive**: Failed package installations don't stop the entire process
-- **Idempotent**: Safe to run multiple times
-- **User prompts**: Optional installations require confirmation
-
-## License
-
-See LICENSE file.
-
-## Notes
-
-- Designed specifically for openSUSE Tumbleweed
-- Uses `zypper` for package management
-- Requires `opi` for third-party repositories
-- Some package names may need verification via `zypper search`
+Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. Verify optional DNS or ZRAM setup using the commands above.

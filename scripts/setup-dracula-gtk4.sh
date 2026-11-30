@@ -7,14 +7,14 @@ setup_dracula_gtk4() {
 
   local gtk3_dir="$CONF_DIR/gtk-3.0"
   local gtk4_dir="$CONF_DIR/gtk-4.0"
-  local dracula_gtk4_src="/usr/share/themes/dracula-gtk-theme/gtk-4.0"
+  local dracula_gtk4_src="/usr/share/themes/Dracula/gtk-4.0"
   local gtk4_assets_link="$gtk4_dir/assets"
   local gtk4_css_link="$gtk4_dir/gtk.css"
   local gtk4_dark_css_link="$gtk4_dir/gtk-dark.css"
 
   if [ ! -d "$dracula_gtk4_src" ]; then
     echo "Dracula GTK theme not found at $dracula_gtk4_src"
-    echo "Make sure dracula theme is installed via opi"
+    echo "Make sure dracula-gtk-theme is included in ARCH_PACKAGES in scripts/setup-packages.sh"
     return 1
   fi
 
@@ -47,9 +47,7 @@ setup_dracula_gtk4() {
   echo "Creating Dracula GTK-4 theme symlinks..."
   
   # Remove existing symlinks/files if they exist
-  [ -L "$gtk4_assets_link" ] && rm -f "$gtk4_assets_link"
-  [ -L "$gtk4_css_link" ] && rm -f "$gtk4_css_link"
-  [ -L "$gtk4_dark_css_link" ] && rm -f "$gtk4_dark_css_link"
+  rm -f "$gtk4_assets_link" "$gtk4_css_link" "$gtk4_dark_css_link"
 
   # Create symlinks
   ln -sf "$dracula_gtk4_src/assets" "$gtk4_assets_link"

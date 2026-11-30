@@ -1,51 +1,31 @@
 #!/bin/bash
 
 setup_cloudflare_dns() {
-  echo "Configuring Cloudflare Family DNS with DNS-over-TLS..."
+  echo "Configuring Cloudflare DNS with DNS-over-TLS..."
 
-  # 1. Create /etc/systemd/resolved.conf.d/cloudflare.conf
   echo "Creating systemd-resolved configuration..."
   "$SUDO_CMD" mkdir -p /etc/systemd/resolved.conf.d
   "$SUDO_CMD" tee /etc/systemd/resolved.conf.d/cloudflare.conf > /dev/null <<'EOF'
 [Resolve]
-DNS=1.1.1.1 1.0.0.1 2606:4700:4700::1111 2606:4700:4700::1001
+DNS=1.1.1.1#one.one.one.one 1.0.0.1#one.one.one.one 2606:4700:4700::1111#one.one.one.one 2606:4700:4700::1001#one.one.one.one
 FallbackDNS=
 Domains=~.
 DNSOverTLS=yes
 EOF
 
-  # 2. Create /etc/NetworkManager/conf.d/dns.conf
   echo "Creating NetworkManager DNS configuration..."
   "$SUDO_CMD" mkdir -p /etc/NetworkManager/conf.d
-  "$SUDO_CMD" tee /etc/NetworkManager/conf.d/dns.conf > /dev/null <<'EOF'
+  "$SUDO_CMD" tee /etc/NetworkManager/conf.d/10-dns.conf > /dev/null <<'EOF'
 [main]
 dns=systemd-resolved
+rc-manager=symlink
 EOF
 
-  # 3. Update netconfig policy
-  echo "Updating netconfig DNS policy..."
-  if [ -f /etc/sysconfig/network/config ]; then
-    "$SUDO_CMD" sed -i 's/^NETCONFIG_DNS_POLICY=.*/NETCONFIG_DNS_POLICY=""/' /etc/sysconfig/network/config
-  else
-    echo "Warning: /etc/sysconfig/network/config not found"
-  fi
-
-  # 4. Link stub resolver
-  echo "Linking stub resolver..."
+  echo "Linking the systemd-resolved stub resolver..."
   "$SUDO_CMD" ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
-  # 5. Restart services
-  echo "Restarting systemd-resolved and NetworkManager..."
-  "$SUDO_CMD" systemctl restart systemd-resolved
-  
-  if systemctl is-active --quiet NetworkManager; then
-    "$SUDO_CMD" systemctl restart NetworkManager
-  else
-    echo "NetworkManager is not running, skipping restart"
-  fi
+  echo "Restarting NetworkManager..."
+  "$SUDO_CMD" systemctl restart NetworkManager
 
-  echo ""
-  echo "Cloudflare DNS configured successfully!"
-  echo "DNS: 1.1.1.1"
-  echo "DNS-over-TLS: Enabled"
+  echo "Cloudflare DNS with DNS-over-TLS configured successfully."
 }
