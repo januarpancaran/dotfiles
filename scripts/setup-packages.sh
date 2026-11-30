@@ -44,6 +44,7 @@ ARCH_PACKAGES=(
   mpv
   neovim
   networkmanager
+  niri
   noctalia
   noto-fonts
   noto-fonts-cjk
@@ -79,8 +80,11 @@ ARCH_PACKAGES=(
   wl-mirror
   wlsunset
   xclip
+  xdg-desktop-portal-gnome
+  xdg-desktop-portal-gtk
   xdg-desktop-portal-umbriel
   xsel
+  xwayland-satellite
   yazi
   zed
   zig
