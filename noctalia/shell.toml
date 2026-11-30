@@ -9,8 +9,8 @@ telemetry_enabled = false
 clipboard_enabled = false
 launch_apps_as_systemd_services = false
 polkit_agent = true
-polkit.placement = "attached"
-polkit.position = "center"
 
 [shell.panel]
 launcher_placement = "attached"
+polkit_placement = "attached"
+polkit_position = "center"
