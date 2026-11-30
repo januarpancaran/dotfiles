@@ -72,7 +72,6 @@ ARCH_PACKAGES=(
   trash-cli
   tree
   ttf-jetbrains-mono-nerd
-  umbriel
   unrar
   unzip
   wireplumber
@@ -82,7 +81,6 @@ ARCH_PACKAGES=(
   xclip
   xdg-desktop-portal-gnome
   xdg-desktop-portal-gtk
-  xdg-desktop-portal-umbriel
   xsel
   xwayland-satellite
   yazi

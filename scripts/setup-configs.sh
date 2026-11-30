@@ -13,9 +13,9 @@ copy_configs() {
     fastfetch
     ghostty
     mpv
+    niri
     noctalia
     starship
-    umbriel
   )
 
   # Home files to copy to ~/
@@ -29,7 +29,7 @@ copy_configs() {
   echo "Copying config directories to $CONF_DIR..."
   for dir in "${conf_dirs[@]}"; do
     local src="$ROOT_DIR/$dir"
-    
+
     if [ ! -d "$src" ]; then
       echo "Skipping $dir (not found)"
       continue
@@ -49,7 +49,7 @@ copy_configs() {
   echo "Copying dotfiles to home directory..."
   for file in "${home_files[@]}"; do
     local src="$ROOT_DIR/$file"
-    
+
     if [ ! -f "$src" ]; then
       echo "Skipping $file (not found)"
       continue
