@@ -74,6 +74,9 @@ ARCH_PACKAGES=(
   ttf-jetbrains-mono-nerd
   unrar
   unzip
+  wine
+  wine-gecko
+  wine-mono
   wireplumber
   wl-clipboard
   wl-mirror
