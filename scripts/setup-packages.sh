@@ -44,7 +44,6 @@ ARCH_PACKAGES=(
   mpv
   neovim
   networkmanager
-  niri
   noctalia
   noto-fonts
   noto-fonts-cjk
@@ -72,6 +71,7 @@ ARCH_PACKAGES=(
   trash-cli
   tree
   ttf-jetbrains-mono-nerd
+  umbriel
   unrar
   unzip
   wine
@@ -82,8 +82,7 @@ ARCH_PACKAGES=(
   wl-mirror
   wlsunset
   xclip
-  xdg-desktop-portal-gnome
-  xdg-desktop-portal-gtk
+  xdg-desktop-portal-umbriel
   xsel
   xwayland-satellite
   yazi

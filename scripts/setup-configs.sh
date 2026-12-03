@@ -13,9 +13,9 @@ copy_configs() {
     fastfetch
     ghostty
     mpv
-    niri
     noctalia
     starship
+    umbriel
   )
 
   # Home files to copy to ~/
