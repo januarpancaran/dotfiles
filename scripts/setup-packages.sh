@@ -34,6 +34,15 @@ ARCH_PACKAGES=(
   gnome-keyring
   go
   grim
+  gvfs-afc
+  gvfs-dnssd
+  gvfs-goa
+  gvfs-gphoto2
+  gvfs-mtp
+  gvfs-nfs
+  gvfs-onedrive
+  gvfs-smb
+  gvfs-wsdd
   htop
   imagemagick
   jdk-openjdk
