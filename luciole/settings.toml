@@ -1,0 +1,8 @@
+schema_version = 1
+
+[browser]
+always_show_full_path = true
+always_show_status_bar = true
+reduce_animations = true
+show_hidden = true
+show_permanent_deletion = true

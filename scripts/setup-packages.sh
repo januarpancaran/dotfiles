@@ -40,6 +40,7 @@ ARCH_PACKAGES=(
   less
   libnotify
   loupe
+  luciole-git
   mangohud
   mpv
   neovim
