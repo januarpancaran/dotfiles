@@ -82,6 +82,8 @@ ARCH_PACKAGES=(
   wl-mirror
   wlsunset
   xclip
+  xdg-desktop-portal-gnome
+  xdg-desktop-portal-gtk
   xdg-desktop-portal-umbriel
   xsel
   xwayland-satellite
