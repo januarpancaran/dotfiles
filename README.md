@@ -24,7 +24,7 @@ The installer installs packages including Bluetooth, the PipeWire/ALSA audio sta
 
 ## Package list
 
-Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection. PostgreSQL and MariaDB are not installed or enabled.
+Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection. 
 
 The installer does not configure multilib or CachyOS repositories and does not install an AUR helper. Make sure all prerequisites are ready first.
 
