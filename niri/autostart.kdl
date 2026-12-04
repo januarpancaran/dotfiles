@@ -1,0 +1,6 @@
+spawn-at-startup "noctalia"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "Dracula"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.wm.preferences" "theme" "Dracula"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Tela-circle-nord-dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "Bibata-Modern-Classic"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"

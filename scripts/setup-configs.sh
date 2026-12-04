@@ -14,6 +14,7 @@ copy_configs() {
     ghostty
     luciole
     mpv
+    niri
     noctalia
     starship
     umbriel
