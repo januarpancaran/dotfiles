@@ -45,6 +45,12 @@ copy_configs() {
 
     cp -r "$src" "$dest"
     echo "✓ Copied $dir -> $dest"
+
+    if [ "$dir" = "noctalia" ] && [ -f "$dest/wallpaper.toml" ]; then
+      local username="${USER:-$(id -un)}"
+      sed -i "s|/home/[^/]*/|/home/${username}/|g" "$dest/wallpaper.toml"
+      echo "✓ Updated noctalia wallpaper path for user $username"
+    fi
   done
 
   echo ""
