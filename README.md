@@ -16,7 +16,8 @@ The installer uses the available AUR helper to install the package array defined
 ## Install
 
 ```bash
-cd ~/Documents/github/dotfiles
+git clone https://github.com/januarpancaran/dotfiles.git
+cd dotfiles
 ./install.sh
 ```
 

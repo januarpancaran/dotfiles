@@ -14,7 +14,8 @@ The installer assumes these prerequisites are already in place; it does not inst
 ## Install
 
 ```bash
-cd ~/Documents/github/dotfiles
+git clone https://github.com/januarpancaran/dotfiles.git
+cd dotfiles
 ./install.sh
 ```
 
