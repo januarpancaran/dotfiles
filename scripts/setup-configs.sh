@@ -12,13 +12,17 @@ copy_configs() {
     environment.d
     fastfetch
     ghostty
-    luciole
     mpv
     niri
     noctalia
     starship
     umbriel
     xdg-desktop-portal
+  )
+
+  # Config files to copy to ~/.config
+  local -a conf_files=(
+    mimeapps.list
   )
 
   # Home files to copy to ~/
@@ -52,6 +56,26 @@ copy_configs() {
       sed -i "s|/home/[^/]*/|/home/${username}/|g" "$dest/wallpaper.toml"
       echo "✓ Updated noctalia wallpaper path for user $username"
     fi
+  done
+
+  echo ""
+  echo "Copying config files to $CONF_DIR..."
+  for file in "${conf_files[@]}"; do
+    local src="$ROOT_DIR/$file"
+
+    if [ ! -f "$src" ]; then
+      echo "Skipping $file (not found)"
+      continue
+    fi
+
+    local dest="${CONF_DIR}/$file"
+
+    if [ -f "$dest" ]; then
+      backup_file "$dest"
+    fi
+
+    cp "$src" "$dest"
+    echo "✓ Copied $file -> $dest"
   done
 
   echo ""
