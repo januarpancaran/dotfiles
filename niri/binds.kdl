@@ -5,6 +5,7 @@ binds {
     Mod+I { spawn "brave-origin" "--incognito"; }
     Mod+E { spawn "nautilus"; }
     Mod+C { spawn "zeditor"; }
+    Mod+Shift+C { spawn "env" "XDG_CURRENT_DESKTOP=gnome" "gnome-control-center"; }
     Mod+SemiColon { spawn "spotify-launcher"; }
     Mod+D { spawn "discord"; }
 
