@@ -10,6 +10,7 @@ ARCH_PACKAGES=(
   bibata-cursor-theme
   bluez
   bluez-utils
+  brave-origin-bin
   chafa
   curl
   discord
@@ -22,7 +23,6 @@ ARCH_PACKAGES=(
   fd
   ffmpeg
   ffmpegthumbnailer
-  firefox
   fontconfig
   fzf
   gamemode
