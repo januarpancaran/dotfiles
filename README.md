@@ -1,4 +1,4 @@
-# Dotfiles Installer
+# My Dotfiles
 
 Installer and desktop configuration scripts for Arch Linux.
 
