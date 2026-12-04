@@ -4,7 +4,7 @@
 "Mod+T" = { action = "spawn ghostty", repeat = false }
 "Mod+B" = { action = "spawn brave-origin", repeat = false }
 "Mod+I" = { action = "spawn brave-origin --incognito", repeat = false }
-"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
 "Mod+C" = { action = "spawn zeditor", repeat = false }
 "Mod+Shift+C" = { action = "spawn env XDG_CURRENT_DESKTOP=gnome gnome-control-center", repeat = false }
 "Mod+Semicolon" = { action = "spawn spotify-launcher", repeat = false }
