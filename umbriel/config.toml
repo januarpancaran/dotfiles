@@ -1,5 +1,3 @@
-# https://docs.noctalia.dev/umbriel/configuration/
-
 [include]
 files = [
   "autostart.toml",

@@ -1,5 +1,4 @@
 [keybinds]
-
 # Programs
 "Mod+T" = { action = "spawn ghostty", repeat = false }
 "Mod+B" = { action = "spawn brave-origin", repeat = false }
