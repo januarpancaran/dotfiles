@@ -14,3 +14,13 @@ polkit_agent = true
 launcher_placement = "attached"
 polkit_placement = "attached"
 polkit_position = "center"
+
+[shell.screenshot]
+save_to_file = true
+directory = "~/Pictures/Screenshots"
+filename_pattern = "Screenshot_%Y%m%d_%H%M%S"
+format = "png"
+append_mode_suffix = false
+copy_to_clipboard = true
+freeze_screen = true
+remember_last_region = true
