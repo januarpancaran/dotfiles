@@ -12,6 +12,7 @@ copy_configs() {
     environment.d
     fastfetch
     ghostty
+    luciole
     mpv
     noctalia
     starship
