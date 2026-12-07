@@ -1,6 +1,9 @@
 #!/bin/bash
 
-USER_GROUPS=(docker)
+USER_GROUPS=(
+    docker
+    gamemode
+)
 
 add_user_groups() {
   local username="${USER:-$(id -un)}"
