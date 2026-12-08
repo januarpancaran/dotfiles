@@ -26,6 +26,7 @@ ARCH_PACKAGES=(
   fontconfig
   fzf
   gamemode
+  gamescope
   gdm
   ghostty
   git
@@ -43,6 +44,7 @@ ARCH_PACKAGES=(
   gvfs-onedrive
   gvfs-smb
   gvfs-wsdd
+  heroic-games-launcher
   htop
   imagemagick
   jdk-openjdk
