@@ -5,7 +5,6 @@ include "env.kdl"
 include "inputs.kdl"
 include "outputs.kdl"
 include "rules.kdl"
-include "noctalia.kdl"
 
 hotkey-overlay { skip-at-startup; }
 
