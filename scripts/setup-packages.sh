@@ -2,6 +2,7 @@
 
 ARCH_PACKAGES=(
   7zip
+  adw-gtk-theme
   alsa-firmware
   alsa-utils
   aspnet-runtime
@@ -17,7 +18,6 @@ ARCH_PACKAGES=(
   docker-compose
   dotnet-runtime
   dotnet-sdk
-  dracula-gtk-theme
   fastfetch
   fd
   ffmpeg
@@ -60,6 +60,7 @@ ARCH_PACKAGES=(
   noto-fonts
   noto-fonts-cjk
   noto-fonts-emoji
+  nwg-look
   obs-studio
   onlyoffice-bin
   papers
@@ -69,6 +70,7 @@ ARCH_PACKAGES=(
   power-profiles-daemon
   protonplus
   protontricks
+  qt6ct-kde
   resvg
   ripgrep
   ruby

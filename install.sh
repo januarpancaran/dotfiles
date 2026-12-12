@@ -7,10 +7,6 @@ SCRIPTS_DIR="$ROOT_DIR/scripts"
 # Source all setup scripts
 source "$SCRIPTS_DIR/utils.sh"
 source "$SCRIPTS_DIR/setup-packages.sh"
-
-
-source "$SCRIPTS_DIR/setup-dracula-gtk4.sh"
-
 source "$SCRIPTS_DIR/setup-services.sh"
 source "$SCRIPTS_DIR/setup-groups.sh"
 source "$SCRIPTS_DIR/setup-dns.sh"
@@ -55,10 +51,6 @@ main() {
   print_header
 
   install_arch_packages
-
-  echo ""
-  setup_dracula_gtk4
-
 
   echo ""
   enable_services
