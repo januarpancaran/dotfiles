@@ -10,7 +10,7 @@ files = [
 ]
 
 [include.optional]
-files = []
+files = ["noctalia.toml"]
 
 [general]
 mod_key = "Super"
