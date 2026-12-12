@@ -12,6 +12,10 @@ layout {
 
     default-column-width { proportion 1.0; }
 
+    focus-ring {
+      off
+    }
+
     border {
         on
         width 3
