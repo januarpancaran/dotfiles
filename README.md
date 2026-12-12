@@ -21,11 +21,11 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `docker` group, copies dotfiles with backups, and offers optional Cloudflare DNS and ZRAM setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `docker` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 
-Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection. 
+Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
 
 The installer does not configure multilib or CachyOS repositories and does not install an AUR helper. Make sure all prerequisites are ready first.
 
@@ -48,14 +48,6 @@ The installer applies the equivalent commands through its `sudo`/`doas` helper. 
 resolvectl status
 ```
 
-### ZRAM
-
-The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a zstd-compressed device sized to half of physical RAM, then enables the generated ZRAM service. Verify it with:
-
-```bash
-swapon --show
-```
-
 ## Configuration and backups
 
 The installer copies configuration files into `~/.config/` and selected dotfiles into `~/`. Existing files or directories are backed up with a `.bak.YYYYMMDD_HHMMSS` suffix before being replaced.
@@ -67,10 +59,8 @@ The installer copies configuration files into `~/.config/` and selected dotfiles
 - `scripts/setup-services.sh` — enables system and user services
 - `scripts/setup-groups.sh` — configures user groups
 - `scripts/setup-dns.sh` — optional Cloudflare DNS configuration
-- `scripts/setup-zram.sh` — optional ZRAM configuration
 - `scripts/setup-configs.sh` — copies dotfiles
-- `scripts/setup-dracula-gtk4.sh` — Dracula GTK configuration
 
 ## After installation
 
-Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. Verify optional DNS or ZRAM setup using the commands above.
+Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. If you configured Cloudflare DNS, verify it with `resolvectl status`.
