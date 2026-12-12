@@ -56,6 +56,7 @@ ARCH_PACKAGES=(
   mpv
   neovim
   networkmanager
+  niri
   noctalia
   noto-fonts
   noto-fonts-cjk
