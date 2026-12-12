@@ -1,9 +1,9 @@
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+T { spawn "ghostty"; }
-    Mod+B { spawn "brave-origin"; }
-    Mod+I { spawn "brave-origin" "--incognito"; }
-    Mod+E { spawn "luciole"; }
+    Mod+B { spawn "helium-browser"; }
+    Mod+I { spawn "helium-browser" "--incognito"; }
+    Mod+E { spawn "nautilus"; }
     Mod+C { spawn "zeditor"; }
     Mod+SemiColon { spawn "spotify-launcher"; }
     Mod+D { spawn "discord"; }
