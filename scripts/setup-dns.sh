@@ -5,12 +5,13 @@ setup_cloudflare_dns() {
 
   echo "Creating systemd-resolved configuration..."
   "$SUDO_CMD" mkdir -p /etc/systemd/resolved.conf.d
-  "$SUDO_CMD" tee /etc/systemd/resolved.conf.d/cloudflare.conf > /dev/null <<'EOF'
+  "$SUDO_CMD" tee /etc/systemd/resolved.conf.d/dns.conf > /dev/null <<'EOF'
 [Resolve]
-DNS=1.1.1.1#one.one.one.one 1.0.0.1#one.one.one.one 2606:4700:4700::1111#one.one.one.one 2606:4700:4700::1001#one.one.one.one
+DNS=1.1.1.1 1.0.0.1
 FallbackDNS=
 Domains=~.
-DNSOverTLS=yes
+DNSSEC=allow-downgrade
+DNSOverTLS=opportunistic
 EOF
 
   echo "Creating NetworkManager DNS configuration..."
