@@ -68,7 +68,6 @@ ARCH_PACKAGES=(
   pipewire
   pipewire-alsa
   pipewire-pulse
-  power-profiles-daemon
   protonplus
   protontricks
   qt6ct-kde
@@ -83,6 +82,8 @@ ARCH_PACKAGES=(
   steam
   tela-circle-icon-theme-nord
   telegram-desktop
+  tlp
+  tlp-pd
   trash-cli
   tree
   ttf-jetbrains-mono-nerd

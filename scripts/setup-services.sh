@@ -5,8 +5,9 @@ SERVICES=(
   docker
   gdm
   NetworkManager
-  power-profiles-daemon
   systemd-resolved
+  tlp
+  tlp-pd
 )
 
 enable_services() {
