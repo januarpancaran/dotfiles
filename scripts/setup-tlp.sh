@@ -1,8 +1,7 @@
 #!/bin/bash
 
 setup_tlp() {
-  local root_dir="${ROOT_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
-  local src="$root_dir/tlp/tlp.conf"
+  local src="$ROOT_DIR/tlp/tlp.conf"
   local dest="/etc/tlp.conf"
 
   echo "Configuring TLP..."
