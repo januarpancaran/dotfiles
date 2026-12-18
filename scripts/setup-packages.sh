@@ -44,7 +44,6 @@ ARCH_PACKAGES=(
   gvfs-smb
   gvfs-wsdd
   helium-browser-bin
-  heroic-games-launcher
   htop
   imagemagick
   jdk-openjdk
