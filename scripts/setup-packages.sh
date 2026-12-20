@@ -33,6 +33,7 @@ FEDORA_PACKAGES=(
   git
   gnome-control-center
   gnome-keyring
+  gnome-keyring-pam
   golang
   google-noto-color-emoji-fonts
   google-noto-sans-cjk-fonts
