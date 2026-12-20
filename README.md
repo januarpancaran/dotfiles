@@ -6,8 +6,7 @@ Installer and desktop configuration scripts for Fedora Linux.
 
 Prepare the system before running the installer. These steps are intentionally **not** performed by the installer:
 
-- Fedora Linux with RPM Fusion (Free and Nonfree) enabled
-- Terra repositories (`terra` and `terra-extras`) enabled
+- Fedora Linux with **both** RPM Fusion (Free and Nonfree) and Terra (`terra` and `terra-extras`) enabled before installing
 - `sudo` access and an internet connection
 
 The installer uses `dnf` to upgrade the system and install the package array defined in `scripts/setup-packages.sh`. It also adds the Brave repository for `brave-origin` and installs Tela Circle Nord icons into `/usr/share/icons` from a temporary clone.
@@ -20,7 +19,7 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Podman (`podman-compose` and `podman-docker`), `tuned`/`tuned-ppd`, `falcond`, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It enables system services (including Bluetooth, `falcond`, `tuned`, and `tuned-ppd`), force-enables `gdm` as the display manager, enables user services (PipeWire and `podman.socket`), adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 
