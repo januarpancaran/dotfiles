@@ -5,8 +5,8 @@ SERVICES=(
   falcond
   NetworkManager
   systemd-resolved
-  tlp
-  tlp-pd
+  tuned
+  tuned-ppd
 )
 
 enable_services() {

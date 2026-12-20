@@ -79,10 +79,10 @@ FEDORA_PACKAGES=(
   starship
   steam
   telegram-desktop
-  tlp
-  tlp-pd
   trash-cli
   tree
+  tuned
+  tuned-ppd
   umbriel
   unrar
   unzip

@@ -47,7 +47,6 @@ The installer copies configuration files into `~/.config/` and selected dotfiles
 - `install.sh` — main installer
 - `scripts/setup-packages.sh` — package array and installation using `dnf`
 - `scripts/setup-services.sh` — enables system and user services
-- `scripts/setup-tlp.sh` — installs TLP configuration and masks `systemd-rfkill`
 - `scripts/setup-groups.sh` — configures user groups
 - `scripts/setup-dns.sh` — optional Cloudflare DNS configuration
 - `scripts/setup-configs.sh` — copies dotfiles

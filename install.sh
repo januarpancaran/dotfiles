@@ -8,7 +8,6 @@ SCRIPTS_DIR="$ROOT_DIR/scripts"
 source "$SCRIPTS_DIR/utils.sh"
 source "$SCRIPTS_DIR/setup-packages.sh"
 source "$SCRIPTS_DIR/setup-services.sh"
-source "$SCRIPTS_DIR/setup-tlp.sh"
 source "$SCRIPTS_DIR/setup-groups.sh"
 source "$SCRIPTS_DIR/setup-dns.sh"
 source "$SCRIPTS_DIR/setup-configs.sh"
@@ -29,7 +28,6 @@ print_summary() {
   echo ""
   echo "✓ Packages installed"
   echo "✓ Services enabled"
-  echo "✓ TLP configured"
   echo "✓ User groups configured"
   echo "✓ Configuration files copied"
   echo ""
@@ -54,9 +52,6 @@ main() {
 
   echo ""
   enable_services
-
-  echo ""
-  setup_tlp
 
   echo ""
   enable_user_services
