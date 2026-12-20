@@ -1,17 +1,16 @@
 # My Dotfiles
 
-Installer and desktop configuration scripts for Arch Linux.
+Installer and desktop configuration scripts for Fedora Linux.
 
 ## Prerequisites
 
 Prepare the system before running the installer. These steps are intentionally **not** performed by the installer:
 
-- Arch Linux with the `multilib` repository enabled
-- CachyOS repositories installed and configured
-- An AUR helper installed: `paru` or `yay`
+- Fedora Linux with RPM Fusion (Free and Nonfree) enabled
+- Terra repositories (`terra` and `terra-extras`) enabled
 - `sudo` access and an internet connection
 
-The installer uses the available AUR helper to install the package array defined directly in `scripts/setup-packages.sh`. The array includes packages from the configured repositories and the AUR. The helper performs a full system upgrade as part of installation.
+The installer uses `dnf` to upgrade the system and install the package array defined in `scripts/setup-packages.sh`. It also adds the Brave repository for `brave-origin` and installs Tela Circle Nord icons into `/usr/share/icons` from a temporary clone.
 
 ## Install
 
@@ -21,13 +20,13 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `docker` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `gamemode` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 
-Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
+Edit the `FEDORA_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
 
-The installer does not configure multilib or CachyOS repositories and does not install an AUR helper. Make sure all prerequisites are ready first.
+The installer does not configure RPM Fusion or Terra repositories. Make sure all prerequisites are ready first (the Brave repository for `brave-origin` is added automatically).
 
 ## Optional setup
 
@@ -55,7 +54,7 @@ The installer copies configuration files into `~/.config/` and selected dotfiles
 ## Script layout
 
 - `install.sh` — main installer
-- `scripts/setup-packages.sh` — package array and installation using `paru` or `yay`
+- `scripts/setup-packages.sh` — package array and installation using `dnf`
 - `scripts/setup-services.sh` — enables system and user services
 - `scripts/setup-tlp.sh` — installs TLP configuration and masks `systemd-rfkill`
 - `scripts/setup-groups.sh` — configures user groups

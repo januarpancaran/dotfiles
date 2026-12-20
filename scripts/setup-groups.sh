@@ -1,7 +1,6 @@
 #!/bin/bash
 
 USER_GROUPS=(
-    docker
     gamemode
 )
 

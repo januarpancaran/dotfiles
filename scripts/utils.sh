@@ -38,27 +38,12 @@ backup_file() {
   fi
 }
 
-get_aur_helper() {
-  if cmd_exists paru; then
-    printf '%s\n' paru
-  elif cmd_exists yay; then
-    printf '%s\n' yay
-  else
-    echo "No supported AUR helper found. Install paru or yay before running this installer." >&2
-    return 1
-  fi
-}
-
 install_cmd() {
-  local aur_helper
-  aur_helper="$(get_aur_helper)" || return 1
-  "$aur_helper" -S --needed --noconfirm "$@"
+  "$SUDO_CMD" dnf install -y "$@"
 }
 
 delete_cmd() {
-  local aur_helper
-  aur_helper="$(get_aur_helper)" || return 1
-  "$aur_helper" -Rns --noconfirm "$@"
+  "$SUDO_CMD" dnf remove -y "$@"
 }
 
 link_file() {
