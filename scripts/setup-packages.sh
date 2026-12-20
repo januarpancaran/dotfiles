@@ -70,7 +70,6 @@ FEDORA_PACKAGES=(
   podman-compose
   podman-docker
   protonplus
-  protontricks
   qt6ct
   ripgrep
   ruby
@@ -81,6 +80,7 @@ FEDORA_PACKAGES=(
   starship
   steam
   telegram-desktop
+  terra-protontricks
   trash-cli
   tree
   tuned
