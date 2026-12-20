@@ -18,7 +18,7 @@ cd dotfiles
 ./install.sh
 ```
 
-The script installs the packages listed in the `FEDORA_PACKAGES` array in `scripts/setup-packages.sh`, including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the included configuration, enables system services and PipeWire user services, configures the `gamemode` group, and prompts for optional Cloudflare DNS and for changing the login shell to zsh. It uses `dnf` to update the system and install packages. Services are enabled but not started; reboot afterward.
+The script installs the packages listed in the `FEDORA_PACKAGES` array in `scripts/setup-packages.sh`, including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the included configuration, enables system services and PipeWire user services, configures the `falcond` group, and prompts for optional Cloudflare DNS and for changing the login shell to zsh. It uses `dnf` to update the system and install packages. Services are enabled but not started; reboot afterward.
 
 ## Optional DNS setup
 

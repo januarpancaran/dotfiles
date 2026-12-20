@@ -20,7 +20,7 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `gamemode` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 

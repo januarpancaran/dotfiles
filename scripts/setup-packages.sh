@@ -18,13 +18,13 @@ FEDORA_PACKAGES=(
   docker-compose
   dotnet-runtime-11.0
   dotnet-sdk-11.0
+  falcond
   fastfetch
   fd-find
   ffmpeg
   ffmpegthumbnailer
   fontconfig
   fzf
-  gamemode
   gamescope
   gdm
   gh

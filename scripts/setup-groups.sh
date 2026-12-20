@@ -1,7 +1,7 @@
 #!/bin/bash
 
 USER_GROUPS=(
-    gamemode
+    falcond
 )
 
 add_user_groups() {

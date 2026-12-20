@@ -3,6 +3,7 @@
 SERVICES=(
   bluetooth
   docker
+  falcond
   gdm
   NetworkManager
   systemd-resolved
