@@ -15,7 +15,6 @@ FEDORA_PACKAGES=(
   chafa
   curl
   discord
-  docker-compose
   dotnet-runtime-11.0
   dotnet-sdk-11.0
   falcond
@@ -65,6 +64,8 @@ FEDORA_PACKAGES=(
   pipewire
   pipewire-alsa
   pipewire-pulseaudio
+  podman
+  podman-compose
   podman-docker
   protonplus
   protontricks
