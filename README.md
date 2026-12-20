@@ -32,16 +32,7 @@ The installer does not configure RPM Fusion or Terra repositories. Make sure all
 
 ### Cloudflare DNS
 
-The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with the configured Cloudflare DNS-over-TLS servers, then runs the following NetworkManager setup:
-
-```bash
-sudo mkdir -p /etc/NetworkManager/conf.d
-printf '[main]\ndns=systemd-resolved\nrc-manager=symlink\n' | sudo tee /etc/NetworkManager/conf.d/10-dns.conf
-sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-sudo systemctl restart NetworkManager
-```
-
-The installer applies the equivalent commands through its `sudo`/`doas` helper. `systemd-resolved` is enabled by the service setup. Check the active resolver with:
+The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with the configured Cloudflare DNS-over-TLS servers and restarts `systemd-resolved`. Fedora already uses the `systemd-resolved` stub resolver by default, so no NetworkManager override or `/etc/resolv.conf` symlink change is needed. Check the active resolver with:
 
 ```bash
 resolvectl status

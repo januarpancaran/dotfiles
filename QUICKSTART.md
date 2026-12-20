@@ -22,7 +22,7 @@ The script installs the packages listed in the `FEDORA_PACKAGES` array in `scrip
 
 ## Optional DNS setup
 
-When prompted, the DNS setup writes `cloudflare.conf`, creates `/etc/NetworkManager/conf.d/10-dns.conf` with `dns=systemd-resolved` and `rc-manager=symlink`, links `/etc/resolv.conf` to the systemd-resolved stub, and restarts NetworkManager. Verify with:
+When prompted, the DNS setup writes `/etc/systemd/resolved.conf.d/cloudflare.conf` and restarts `systemd-resolved` (Fedora already uses the stub resolver by default). Verify with:
 
 ```bash
 resolvectl status
