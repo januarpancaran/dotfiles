@@ -2,6 +2,8 @@
 
 FEDORA_PACKAGES=(
   7zip
+  ImageMagick
+  NetworkManager
   adw-gtk3-theme
   alsa-firmware
   alsa-utils
@@ -45,7 +47,6 @@ FEDORA_PACKAGES=(
   gvfs-nfs
   gvfs-smb
   htop
-  ImageMagick
   java-latest-openjdk-devel
   jetbrainsmono-nerd-fonts
   less
@@ -54,8 +55,8 @@ FEDORA_PACKAGES=(
   luciole
   mangohud
   mpv
+  nautilus
   neovim
-  NetworkManager
   niri
   noctalia
   nwg-look
