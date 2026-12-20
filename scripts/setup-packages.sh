@@ -1,26 +1,25 @@
 #!/bin/bash
 
-ARCH_PACKAGES=(
+FEDORA_PACKAGES=(
   7zip
-  adw-gtk-theme
+  adw-gtk3-theme
   alsa-firmware
   alsa-utils
-  aspnet-runtime
-  aspnet-targeting-pack
+  aspnetcore-runtime-11.0
+  aspnetcore-targeting-pack-11.0
   bat
   bibata-cursor-theme
   bluez
-  bluez-utils
-  brave-origin-bin
+  brave-origin
+  cargo
   chafa
   curl
   discord
-  docker
   docker-compose
-  dotnet-runtime
-  dotnet-sdk
+  dotnet-runtime-11.0
+  dotnet-sdk-11.0
   fastfetch
-  fd
+  fd-find
   ffmpeg
   ffmpegthumbnailer
   fontconfig
@@ -28,25 +27,28 @@ ARCH_PACKAGES=(
   gamemode
   gamescope
   gdm
+  gh
   ghostty
   git
-  github-cli
   gnome-control-center
   gnome-keyring
-  go
+  golang
+  google-noto-color-emoji-fonts
+  google-noto-sans-cjk-fonts
+  google-noto-sans-fonts
+  google-noto-serif-cjk-fonts
+  google-noto-serif-fonts
   grim
   gvfs-afc
-  gvfs-dnssd
   gvfs-goa
   gvfs-gphoto2
   gvfs-mtp
   gvfs-nfs
-  gvfs-onedrive
   gvfs-smb
-  gvfs-wsdd
   htop
-  imagemagick
-  jdk-openjdk
+  ImageMagick
+  java-latest-openjdk-devel
+  jetbrainsmono-nerd-fonts
   less
   libnotify
   loupe
@@ -54,23 +56,19 @@ ARCH_PACKAGES=(
   mangohud
   mpv
   neovim
-  networkmanager
+  NetworkManager
   niri
   noctalia
-  noto-fonts
-  noto-fonts-cjk
-  noto-fonts-emoji
   nwg-look
   obs-studio
-  onlyoffice-bin
   papers
   pipewire
   pipewire-alsa
-  pipewire-pulse
+  pipewire-pulseaudio
+  podman-docker
   protonplus
   protontricks
-  qt6ct-kde
-  resvg
+  qt6ct
   ripgrep
   ruby
   rust
@@ -79,19 +77,14 @@ ARCH_PACKAGES=(
   spotify-launcher
   starship
   steam
-  tela-circle-icon-theme-nord
   telegram-desktop
   tlp
   tlp-pd
   trash-cli
   tree
-  ttf-jetbrains-mono-nerd
   umbriel
   unrar
   unzip
-  wine
-  wine-gecko
-  wine-mono
   wireplumber
   wl-clipboard
   wl-mirror
@@ -112,10 +105,42 @@ ARCH_PACKAGES=(
   zsh
 )
 
-install_arch_packages() {
-  local aur_helper
-  aur_helper="$(get_aur_helper)" || return 1
+setup_brave_repo() {
+  if [ -f /etc/yum.repos.d/brave-browser.repo ]; then
+    echo "Brave repository already configured."
+    return 0
+  fi
 
-  echo "Installing Arch packages using $aur_helper..."
-  "$aur_helper" -Syu --needed --noconfirm "${ARCH_PACKAGES[@]}"
+  echo "Adding Brave repository..."
+  "$SUDO_CMD" dnf install -y dnf-plugins-core
+  "$SUDO_CMD" dnf config-manager addrepo --overwrite --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+}
+
+install_tela_circle_icon_theme() {
+  echo "Installing Tela Circle icon theme (Nord)..."
+  local tmp_dir
+  tmp_dir="$(mktemp -d)"
+
+  local status=0
+  if git clone --depth 1 https://github.com/vinceliuice/Tela-circle-icon-theme.git "$tmp_dir/Tela-circle-icon-theme"; then
+    (
+      cd "$tmp_dir/Tela-circle-icon-theme" || exit 1
+      "$SUDO_CMD" ./install.sh -d /usr/share/icons nord
+    ) || status=$?
+  else
+    status=$?
+  fi
+
+  rm -rf "$tmp_dir"
+  return "$status"
+}
+
+install_fedora_packages() {
+  setup_brave_repo
+
+  echo "Installing Fedora packages using dnf..."
+  "$SUDO_CMD" dnf upgrade -y
+  "$SUDO_CMD" dnf install -y "${FEDORA_PACKAGES[@]}"
+
+  install_tela_circle_icon_theme
 }

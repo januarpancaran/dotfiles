@@ -16,7 +16,7 @@ source "$SCRIPTS_DIR/setup-configs.sh"
 print_header() {
   echo "================================================"
   echo "  Dotfiles Installation Script"
-  echo "  Arch Linux"
+  echo "  Fedora Linux"
   echo "================================================"
   echo ""
 }
@@ -50,7 +50,7 @@ print_summary() {
 main() {
   print_header
 
-  install_arch_packages
+  install_fedora_packages
 
   echo ""
   enable_services
