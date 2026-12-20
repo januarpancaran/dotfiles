@@ -12,7 +12,6 @@ FEDORA_PACKAGES=(
   bat
   bibata-cursor-theme
   bluez
-  brave-origin
   cargo
   chafa
   curl
@@ -47,6 +46,7 @@ FEDORA_PACKAGES=(
   gvfs-mtp
   gvfs-nfs
   gvfs-smb
+  helium-browser-bin
   htop
   java-latest-openjdk-devel
   jetbrainsmono-nerd-fonts
@@ -106,17 +106,6 @@ FEDORA_PACKAGES=(
   zsh
 )
 
-setup_brave_repo() {
-  if [ -f /etc/yum.repos.d/brave-browser.repo ]; then
-    echo "Brave repository already configured."
-    return 0
-  fi
-
-  echo "Adding Brave repository..."
-  "$SUDO_CMD" dnf install -y dnf-plugins-core
-  "$SUDO_CMD" dnf config-manager addrepo --overwrite --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
-}
-
 install_tela_circle_icon_theme() {
   echo "Installing Tela Circle icon theme (Nord)..."
   local tmp_dir
@@ -137,8 +126,6 @@ install_tela_circle_icon_theme() {
 }
 
 install_fedora_packages() {
-  setup_brave_repo
-
   echo "Installing Fedora packages using dnf..."
   "$SUDO_CMD" dnf upgrade -y
   "$SUDO_CMD" dnf install -y "${FEDORA_PACKAGES[@]}"

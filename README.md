@@ -9,7 +9,7 @@ Prepare the system before running the installer. These steps are intentionally *
 - Fedora Linux with **both** RPM Fusion (Free and Nonfree) and Terra (`terra` and `terra-extras`) enabled before installing
 - `sudo` access and an internet connection
 
-The installer uses `dnf` to upgrade the system and install the package array defined in `scripts/setup-packages.sh`. It also adds the Brave repository for `brave-origin` and installs Tela Circle Nord icons into `/usr/share/icons` from a temporary clone.
+The installer uses `dnf` to upgrade the system and install the package array defined in `scripts/setup-packages.sh`. It also installs Tela Circle Nord icons into `/usr/share/icons` from a temporary clone.
 
 ## Install
 
@@ -25,7 +25,7 @@ The installer installs packages including Bluetooth, the PipeWire/ALSA audio sta
 
 Edit the `FEDORA_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
 
-The installer does not configure RPM Fusion or Terra repositories. Make sure all prerequisites are ready first (the Brave repository for `brave-origin` is added automatically).
+The installer does not configure RPM Fusion or Terra repositories. Make sure all prerequisites are ready first.
 
 ## Optional setup
 
