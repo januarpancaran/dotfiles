@@ -11,6 +11,7 @@ ARCH_PACKAGES=(
   bibata-cursor-theme
   bluez
   bluez-utils
+  brave-origin-bin
   chafa
   curl
   discord
@@ -43,7 +44,6 @@ ARCH_PACKAGES=(
   gvfs-onedrive
   gvfs-smb
   gvfs-wsdd
-  helium-browser-bin
   htop
   imagemagick
   jdk-openjdk
