@@ -4,7 +4,7 @@ binds {
     Mod+B { spawn "helium-browser-bin"; }
     Mod+I { spawn "helium-browser-bin" "--incognito"; }
     Mod+E { spawn "nautilus"; }
-    Mod+C { spawn "zeditor"; }
+    Mod+C { spawn "zed"; }
     Mod+Shift+C { spawn "env" "XDG_CURRENT_DESKTOP=gnome" "gnome-control-center"; }
     Mod+SemiColon { spawn "spotify-launcher"; }
     Mod+D { spawn "discord"; }

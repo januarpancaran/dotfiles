@@ -4,7 +4,7 @@
 "Mod+B" = { action = "spawn helium-browser-bin", repeat = false }
 "Mod+I" = { action = "spawn helium-browser-bin --incognito", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+C" = { action = "spawn zeditor", repeat = false }
+"Mod+C" = { action = "spawn zed", repeat = false }
 "Mod+Shift+C" = { action = "spawn env XDG_CURRENT_DESKTOP=gnome gnome-control-center", repeat = false }
 "Mod+Semicolon" = { action = "spawn spotify-launcher", repeat = false }
 "Mod+D" = { action = "spawn discord", repeat = false }
