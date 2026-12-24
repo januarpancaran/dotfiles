@@ -117,16 +117,16 @@ setup_brave_repo() {
   "$SUDO_CMD" dnf config-manager addrepo --overwrite --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 }
 
-install_tela_circle_icon_theme() {
-  echo "Installing Tela Circle icon theme (Nord)..."
+install_colloid_icon_theme() {
+  echo "Installing Colloid icon theme (Pink, Catppuccin)..."
   local tmp_dir
   tmp_dir="$(mktemp -d)"
 
   local status=0
-  if git clone --depth 1 https://github.com/vinceliuice/Tela-circle-icon-theme.git "$tmp_dir/Tela-circle-icon-theme"; then
+  if git clone --depth 1 https://github.com/vinceliuice/Colloid-icon-theme.git "$tmp_dir/Colloid-icon-theme"; then
     (
-      cd "$tmp_dir/Tela-circle-icon-theme" || exit 1
-      "$SUDO_CMD" ./install.sh -d /usr/share/icons nord
+      cd "$tmp_dir/Colloid-icon-theme" || exit 1
+      "$SUDO_CMD" ./install.sh -d /usr/share/icons -s catppuccin -t pink
     ) || status=$?
   else
     status=$?
@@ -143,5 +143,5 @@ install_fedora_packages() {
   "$SUDO_CMD" dnf upgrade -y
   "$SUDO_CMD" dnf install -y "${FEDORA_PACKAGES[@]}"
 
-  install_tela_circle_icon_theme
+  install_colloid_icon_theme
 }
