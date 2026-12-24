@@ -105,6 +105,7 @@ FEDORA_PACKAGES=(
   xdg-desktop-portal-gnome
   xdg-desktop-portal-gtk
   xdg-desktop-portal-umbriel
+  xorg-x11-font-utils
   xwayland-satellite
   yazi
   zed
