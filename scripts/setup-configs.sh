@@ -94,6 +94,12 @@ copy_configs() {
   done
 
   echo ""
+  echo "Linking qt6ct configuration for root..."
+  "$SUDO_CMD" mkdir -p /root/.config/qt6ct
+  "$SUDO_CMD" ln -sfn "$CONF_DIR/qt6ct/qt6ct.conf" /root/.config/qt6ct/qt6ct.conf
+  echo "✓ Linked $CONF_DIR/qt6ct/qt6ct.conf -> /root/.config/qt6ct/qt6ct.conf"
+
+  echo ""
   echo "Configuration files copied successfully!"
   echo "Backups are saved with timestamp extensions (.bak.YYYYMMDD_HHMMSS)"
 }
