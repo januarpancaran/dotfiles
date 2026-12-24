@@ -68,6 +68,7 @@ FEDORA_PACKAGES=(
   noctalia
   nwg-look
   obs-studio
+  onlyoffice-desktopeditors
   papers
   patch
   pipewire
@@ -128,6 +129,16 @@ setup_brave_repo() {
   "$SUDO_CMD" dnf config-manager addrepo --overwrite --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 }
 
+setup_onlyoffice_repo() {
+  if [ -f /etc/yum.repos.d/onlyoffice.repo ]; then
+    echo "ONLYOFFICE repository already configured."
+    return 0
+  fi
+
+  echo "Adding ONLYOFFICE repository..."
+  "$SUDO_CMD" dnf install -y https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
+}
+
 install_colloid_icon_theme() {
   echo "Installing Colloid icon theme (Pink, Catppuccin)..."
   local tmp_dir
@@ -177,6 +188,7 @@ install_qt6ct_kde() {
 
 install_fedora_packages() {
   setup_brave_repo
+  setup_onlyoffice_repo
 
   echo "Installing Fedora packages using dnf..."
   "$SUDO_CMD" dnf upgrade -y

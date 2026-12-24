@@ -7,7 +7,7 @@ On Fedora Linux, first ensure that:
 - **Both** RPM Fusion (Free and Nonfree) and Terra (`terra` and `terra-extras`) are enabled
 - You have `sudo` access and an internet connection
 
-The installer assumes these prerequisites are already in place; it does not configure RPM Fusion or Terra (it adds the Brave repository automatically for `brave-origin`).
+The installer assumes these prerequisites are already in place; it does not configure RPM Fusion or Terra (it adds the Brave repository for `brave-origin` and the ONLYOFFICE repository for `onlyoffice-desktopeditors` automatically).
 
 ## Install
 
