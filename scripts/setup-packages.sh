@@ -15,6 +15,7 @@ FEDORA_PACKAGES=(
   brave-origin
   cargo
   chafa
+  cmake
   curl
   discord
   dotnet-runtime-11.0
@@ -27,6 +28,7 @@ FEDORA_PACKAGES=(
   fontconfig
   fzf
   gamescope
+  gcc-c++
   gdm
   gh
   ghostty
@@ -50,6 +52,10 @@ FEDORA_PACKAGES=(
   htop
   java-latest-openjdk-devel
   jetbrainsmono-nerd-fonts
+  kf6-kcolorscheme-devel
+  kf6-kconfig-devel
+  kf6-kiconthemes-devel
+  kf6-qqc2-desktop-style
   less
   libnotify
   loupe
@@ -63,6 +69,7 @@ FEDORA_PACKAGES=(
   nwg-look
   obs-studio
   papers
+  patch
   pipewire
   pipewire-alsa
   pipewire-pulseaudio
@@ -70,7 +77,10 @@ FEDORA_PACKAGES=(
   podman-compose
   podman-docker
   protonplus
-  qt6ct
+  qt6-qtbase-devel
+  qt6-qtbase-private-devel
+  qt6-qtdeclarative-devel
+  qt6-qttools-devel
   ripgrep
   ruby
   rust
@@ -136,6 +146,34 @@ install_colloid_icon_theme() {
   return "$status"
 }
 
+install_qt6ct_kde() {
+  echo "Building and installing qt6ct-kde (patched qt6ct)..."
+  local tmp_dir
+  tmp_dir="$(mktemp -d)"
+
+  # Matches the pinned version targeted by the AUR qt6ct-kde patch.
+  local qt6ct_version="0.11"
+  local patch_url="https://aur.archlinux.org/cgit/aur.git/plain/qt6ct-shenanigans.patch?h=qt6ct-kde"
+  local status=0
+
+  if git clone --depth 1 --branch "$qt6ct_version" https://www.opencode.net/trialuser/qt6ct.git "$tmp_dir/qt6ct" &&
+    curl -fsSL "$patch_url" -o "$tmp_dir/qt6ct-shenanigans.patch"; then
+    (
+      set -e
+      patch -d "$tmp_dir/qt6ct" -p1 < "$tmp_dir/qt6ct-shenanigans.patch"
+      cmake -B "$tmp_dir/build" -S "$tmp_dir/qt6ct" -DCMAKE_INSTALL_PREFIX=/usr
+      cmake --build "$tmp_dir/build" --parallel "$(nproc)"
+      "$SUDO_CMD" cmake --install "$tmp_dir/build"
+      "$SUDO_CMD" ldconfig
+    ) || status=$?
+  else
+    status=$?
+  fi
+
+  rm -rf "$tmp_dir"
+  return "$status"
+}
+
 install_fedora_packages() {
   setup_brave_repo
 
@@ -144,4 +182,5 @@ install_fedora_packages() {
   "$SUDO_CMD" dnf install -y "${FEDORA_PACKAGES[@]}"
 
   install_colloid_icon_theme
+  install_qt6ct_kde
 }
