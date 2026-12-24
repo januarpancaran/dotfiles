@@ -13,9 +13,11 @@ FEDORA_PACKAGES=(
   bibata-cursor-theme
   bluez
   brave-origin
+  bun-bin
   cargo
   chafa
   cmake
+  composer
   curl
   discord
   dotnet-runtime-11.0
@@ -71,6 +73,7 @@ FEDORA_PACKAGES=(
   onlyoffice-desktopeditors
   papers
   patch
+  php
   pipewire
   pipewire-alsa
   pipewire-pulseaudio
