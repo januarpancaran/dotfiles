@@ -68,6 +68,7 @@ FEDORA_PACKAGES=(
   neovim
   niri
   noctalia
+  nss-tools
   nwg-look
   obs-studio
   onlyoffice-desktopeditors
