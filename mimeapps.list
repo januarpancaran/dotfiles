@@ -1,10 +1,10 @@
 [Default Applications]
-text/html=brave-origin.desktop
-x-scheme-handler/http=brave-origin.desktop
-x-scheme-handler/https=brave-origin.desktop
-x-scheme-handler/about=brave-origin.desktop
-x-scheme-handler/unknown=brave-origin.desktop
-application/xhtml+xml=brave-origin.desktop
+text/html=helium.desktop
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+x-scheme-handler/about=helium.desktop
+x-scheme-handler/unknown=helium.desktop
+application/xhtml+xml=helium.desktop
 
 image/jpeg=org.gnome.Loupe.desktop
 image/png=org.gnome.Loupe.desktop
@@ -40,10 +40,10 @@ application/vnd.oasis.opendocument.presentation=onlyoffice-desktopeditors.deskto
 text/csv=onlyoffice-desktopeditors.desktop
 
 [Added Associations]
-text/html=brave-origin.desktop;
-x-scheme-handler/http=brave-origin.desktop;
-x-scheme-handler/https=brave-origin.desktop;
-application/xhtml+xml=brave-origin.desktop;
+text/html=helium.desktop;
+x-scheme-handler/http=helium.desktop;
+x-scheme-handler/https=helium.desktop;
+application/xhtml+xml=helium.desktop;
 
 image/jpeg=org.gnome.Loupe.desktop;
 image/png=org.gnome.Loupe.desktop;

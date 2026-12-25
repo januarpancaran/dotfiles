@@ -1,8 +1,8 @@
 [keybinds]
 # Programs
 "Mod+T" = { action = "spawn ghostty", repeat = false }
-"Mod+B" = { action = "spawn brave-origin", repeat = false }
-"Mod+I" = { action = "spawn brave-origin --incognito", repeat = false }
+"Mod+B" = { action = "spawn helium-browser-bin", repeat = false }
+"Mod+I" = { action = "spawn helium-browser-bin --incognito", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+C" = { action = "spawn zed", repeat = false }
 "Mod+Shift+C" = { action = "spawn env XDG_CURRENT_DESKTOP=gnome gnome-control-center", repeat = false }
