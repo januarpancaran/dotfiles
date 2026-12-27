@@ -56,6 +56,7 @@ source scripts/setup-dns.sh
 setup_cloudflare_dns
 
 # Configure ZRAM
+source scripts/setup-services.sh
 source scripts/setup-zram.sh
 setup_zram
 ```

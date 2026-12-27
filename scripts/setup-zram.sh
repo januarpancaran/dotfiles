@@ -25,6 +25,12 @@ EOF
   echo "Reloading systemd to discover the generated ZRAM unit..."
   "$SUDO_CMD" systemctl daemon-reload
 
+  if enable_zram_service; then
+    echo "ZRAM service is enabled and will start after reboot"
+  else
+    echo "ZRAM service could not be enabled; check the warning above"
+  fi
+
   echo "Restarting ZRAM service..."
   "$SUDO_CMD" systemctl restart systemd-zram-setup@zram0.service
 

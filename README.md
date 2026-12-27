@@ -39,7 +39,7 @@ resolvectl status
 
 ### ZRAM
 
-The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a `zstd(level=1)`-compressed device sized to `ram` with swap priority `100`, writes `/etc/sysctl.d/99-zram.conf` (`vm.swappiness = 180`, `vm.page-cluster = 0`, `vm.watermark_boost_factor = 0`, `vm.watermark_scale_factor = 125`), applies sysctl settings, reloads systemd, and restarts `systemd-zram-setup@zram0.service`. Verify it with:
+The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a `zstd(level=1)`-compressed device sized to `ram` with swap priority `100`, writes `/etc/sysctl.d/99-zram.conf` (`vm.swappiness = 180`, `vm.page-cluster = 0`, `vm.watermark_boost_factor = 0`, `vm.watermark_scale_factor = 125`), applies sysctl settings, reloads systemd, enables the ZRAM service via `enable_zram_service`, and restarts `systemd-zram-setup@zram0.service`. Verify it with:
 
 ```bash
 swapon --show
