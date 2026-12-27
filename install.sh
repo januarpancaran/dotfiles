@@ -8,15 +8,15 @@ SCRIPTS_DIR="$ROOT_DIR/scripts"
 source "$SCRIPTS_DIR/utils.sh"
 source "$SCRIPTS_DIR/setup-packages.sh"
 source "$SCRIPTS_DIR/setup-services.sh"
-source "$SCRIPTS_DIR/setup-tlp.sh"
 source "$SCRIPTS_DIR/setup-groups.sh"
 source "$SCRIPTS_DIR/setup-dns.sh"
+source "$SCRIPTS_DIR/setup-zram.sh"
 source "$SCRIPTS_DIR/setup-configs.sh"
 
 print_header() {
   echo "================================================"
   echo "  Dotfiles Installation Script"
-  echo "  Arch Linux"
+  echo "  Fedora Linux"
   echo "================================================"
   echo ""
 }
@@ -29,7 +29,6 @@ print_summary() {
   echo ""
   echo "✓ Packages installed"
   echo "✓ Services enabled"
-  echo "✓ TLP configured"
   echo "✓ User groups configured"
   echo "✓ Configuration files copied"
   echo ""
@@ -38,9 +37,10 @@ print_summary() {
   echo "================================================"
   echo ""
   echo "1. LOGOUT and LOGIN again for group changes to take effect"
-  echo "2. Reboot to start enabled services and apply group changes."
-  echo "3. If you configured DNS, verify with: resolvectl status"
-  echo "4. Source your shell config:"
+  echo "2. If you enabled ZRAM, verify with: swapon --show"
+  echo "3. Reboot to start enabled services and apply group changes."
+  echo "4. If you configured DNS, verify with: resolvectl status"
+  echo "5. Source your shell config:"
   echo "   - For bash: source ~/.bashrc"
   echo "   - For zsh:  source ~/.zshrc"
   echo ""
@@ -50,13 +50,10 @@ print_summary() {
 main() {
   print_header
 
-  install_arch_packages
+  install_fedora_packages
 
   echo ""
   enable_services
-
-  echo ""
-  setup_tlp
 
   echo ""
   enable_user_services
@@ -74,6 +71,7 @@ main() {
   echo ""
 
   user_choice "Cloudflare DNS configuration" setup_cloudflare_dns
+  user_choice "ZRAM configuration" setup_zram
 
   echo ""
   change_shell

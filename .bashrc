@@ -37,6 +37,7 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 export PATH="$HOME/.local/npm-global/bin:$PATH"
 export GEM_HOME="$(gem env user_gemhome)"
 export PATH="$GEM_HOME/bin:$PATH"
+export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/pki/tls/certs"
 
 # Autostarts
 eval "$(fzf --bash)"

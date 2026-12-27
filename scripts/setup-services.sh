@@ -2,12 +2,11 @@
 
 SERVICES=(
   bluetooth
-  docker
-  gdm
+  falcond
   NetworkManager
   systemd-resolved
-  tlp
-  tlp-pd
+  tuned
+  tuned-ppd
 )
 
 enable_services() {
@@ -22,6 +21,19 @@ enable_services() {
       failed_services+=("$service")
     fi
   done
+
+  echo ""
+  local current_dm
+  current_dm="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)"
+  if [ "$current_dm" != "/usr/lib/systemd/system/gdm.service" ]; then
+    echo "Switching display manager to gdm (current: ${current_dm:-none})..."
+  else
+    echo "Enabling gdm..."
+  fi
+  if ! enable_service --force gdm; then
+    echo "Warning: Failed to enable gdm"
+    failed_services+=("gdm")
+  fi
 
   echo ""
   echo "Setting default target to graphical.target..."
@@ -39,11 +51,11 @@ enable_services() {
 }
 
 enable_user_services() {
-  echo "Enabling PipeWire user services..."
+  echo "Enabling user services..."
 
   local failed_services=()
   local service
-  for service in pipewire.service pipewire-pulse.service wireplumber.service; do
+  for service in pipewire.service pipewire-pulse.service wireplumber.service podman.socket; do
     if ! systemctl --user enable "$service"; then
       echo "Warning: Failed to enable user service $service"
       failed_services+=("$service")

@@ -1,8 +1,7 @@
 #!/bin/bash
 
 USER_GROUPS=(
-    docker
-    gamemode
+    falcond
 )
 
 add_user_groups() {

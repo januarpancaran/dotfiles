@@ -1,17 +1,15 @@
 # My Dotfiles
 
-Installer and desktop configuration scripts for Arch Linux.
+Installer and desktop configuration scripts for Fedora Linux.
 
 ## Prerequisites
 
 Prepare the system before running the installer. These steps are intentionally **not** performed by the installer:
 
-- Arch Linux with the `multilib` repository enabled
-- CachyOS repositories installed and configured
-- An AUR helper installed: `paru` or `yay`
+- Fedora Linux with **both** RPM Fusion (Free and Nonfree) and Terra (`terra` and `terra-extras`) enabled before installing
 - `sudo` access and an internet connection
 
-The installer uses the available AUR helper to install the package array defined directly in `scripts/setup-packages.sh`. The array includes packages from the configured repositories and the AUR. The helper performs a full system upgrade as part of installation.
+The installer uses `dnf` to upgrade the system and install the package array defined in `scripts/setup-packages.sh`. It also adds the Brave repository for `brave-origin` and the ONLYOFFICE repository for `onlyoffice-desktopeditors`, installs Colloid Pink Catppuccin icons into `/usr/share/icons` from a temporary clone, and builds/installs `qt6ct-kde` (upstream `qt6ct` patched with the AUR `qt6ct-shenanigans.patch`) into `/usr`.
 
 ## Install
 
@@ -21,31 +19,30 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Tela Circle Nord icons, and JetBrains Mono Nerd Font. It applies the remaining theme/configuration scripts, enables system services (including Bluetooth) and PipeWire user services, adds the user to the `docker` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Podman (`podman-compose` and `podman-docker`), `tuned`/`tuned-ppd`, `falcond`, Colloid Pink Catppuccin icons, `qt6ct-kde`, and JetBrains Mono Nerd Font. It enables system services (including Bluetooth, `falcond`, `tuned`, and `tuned-ppd`), force-enables `gdm` as the display manager, enables user services (PipeWire and `podman.socket`), adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS and ZRAM setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 
-Edit the `ARCH_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
+Edit the `FEDORA_PACKAGES` array in `scripts/setup-packages.sh` to change the package selection.
 
-The installer does not configure multilib or CachyOS repositories and does not install an AUR helper. Make sure all prerequisites are ready first.
+The installer does not configure RPM Fusion or Terra repositories. Make sure all prerequisites are ready first (the Brave repository for `brave-origin` and the ONLYOFFICE repository for `onlyoffice-desktopeditors` are added automatically).
 
 ## Optional setup
 
 ### Cloudflare DNS
 
-The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with the configured Cloudflare DNS-over-TLS servers, then runs the following NetworkManager setup:
-
-```bash
-sudo mkdir -p /etc/NetworkManager/conf.d
-printf '[main]\ndns=systemd-resolved\nrc-manager=symlink\n' | sudo tee /etc/NetworkManager/conf.d/10-dns.conf
-sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-sudo systemctl restart NetworkManager
-```
-
-The installer applies the equivalent commands through its `sudo`/`doas` helper. `systemd-resolved` is enabled by the service setup. Check the active resolver with:
+The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with the configured Cloudflare DNS-over-TLS servers and restarts `systemd-resolved`. Fedora already uses the `systemd-resolved` stub resolver by default, so no NetworkManager override or `/etc/resolv.conf` symlink change is needed. Check the active resolver with:
 
 ```bash
 resolvectl status
+```
+
+### ZRAM
+
+The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a `zstd(level=1)`-compressed device sized to `ram` with swap priority `100`, writes `/etc/sysctl.d/99-zram.conf` (`vm.swappiness = 180`, `vm.page-cluster = 0`, `vm.watermark_boost_factor = 0`, `vm.watermark_scale_factor = 125`), applies sysctl settings, reloads systemd, enables the ZRAM service via `enable_zram_service`, and restarts `systemd-zram-setup@zram0.service`. Verify it with:
+
+```bash
+swapon --show
 ```
 
 ## Configuration and backups
@@ -55,13 +52,13 @@ The installer copies configuration files into `~/.config/` and selected dotfiles
 ## Script layout
 
 - `install.sh` — main installer
-- `scripts/setup-packages.sh` — package array and installation using `paru` or `yay`
+- `scripts/setup-packages.sh` — package array and installation using `dnf`
 - `scripts/setup-services.sh` — enables system and user services
-- `scripts/setup-tlp.sh` — installs TLP configuration and masks `systemd-rfkill`
 - `scripts/setup-groups.sh` — configures user groups
 - `scripts/setup-dns.sh` — optional Cloudflare DNS configuration
+- `scripts/setup-zram.sh` — optional ZRAM configuration
 - `scripts/setup-configs.sh` — copies dotfiles
 
 ## After installation
 
-Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. If you configured Cloudflare DNS, verify it with `resolvectl status`.
+Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. Verify optional DNS or ZRAM setup using the commands above.

@@ -6,5 +6,5 @@ community_palette = "Mizuki-Akiyama"
 [theme.templates]
 enable_builtin_templates = true
 enable_community_templates = true
-builtin_ids = [ "ghostty", "gtk3", "gtk4", "luciole", "niri", "qt", "umbriel" ]
+builtin_ids = [ "ghostty", "gtk3", "gtk4", "kcolorscheme", "luciole", "niri", "qt", "umbriel" ]
 community_ids = [ "bat", "yazi", "zed" ]
