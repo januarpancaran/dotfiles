@@ -19,7 +19,7 @@ cd dotfiles
 ./install.sh
 ```
 
-The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Podman (`podman-compose` and `podman-docker`), `tuned`/`tuned-ppd`, `falcond`, Colloid Pink Catppuccin icons, `qt6ct-kde`, and JetBrains Mono Nerd Font. It enables system services (including Bluetooth, `falcond`, `tuned`, and `tuned-ppd`), force-enables `gdm` as the display manager, enables user services (PipeWire and `podman.socket`), adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
+The installer installs packages including Bluetooth, the PipeWire/ALSA audio stack, Podman (`podman-compose` and `podman-docker`), `tuned`/`tuned-ppd`, `falcond`, Colloid Pink Catppuccin icons, `qt6ct-kde`, and JetBrains Mono Nerd Font. It enables system services (including Bluetooth, `falcond`, `tuned`, and `tuned-ppd`), force-enables `gdm` as the display manager, enables user services (PipeWire and `podman.socket`), adds the user to the `falcond` group, copies dotfiles with backups, and offers optional Cloudflare DNS and ZRAM setup. It can also offer to change the login shell to zsh. Services are enabled without being started; reboot after installation.
 
 ## Package list
 
@@ -37,6 +37,14 @@ The optional DNS step writes `/etc/systemd/resolved.conf.d/cloudflare.conf` with
 resolvectl status
 ```
 
+### ZRAM
+
+The optional ZRAM setup writes `/etc/systemd/zram-generator.conf` for a `zstd(level=1)`-compressed device sized to `ram` with swap priority `100`, writes `/etc/sysctl.d/99-zram.conf` (`vm.swappiness = 180`, `vm.page-cluster = 0`, `vm.watermark_boost_factor = 0`, `vm.watermark_scale_factor = 125`), applies sysctl settings, reloads systemd, and restarts `systemd-zram-setup@zram0.service`. Verify it with:
+
+```bash
+swapon --show
+```
+
 ## Configuration and backups
 
 The installer copies configuration files into `~/.config/` and selected dotfiles into `~/`. Existing files or directories are backed up with a `.bak.YYYYMMDD_HHMMSS` suffix before being replaced.
@@ -48,8 +56,9 @@ The installer copies configuration files into `~/.config/` and selected dotfiles
 - `scripts/setup-services.sh` — enables system and user services
 - `scripts/setup-groups.sh` — configures user groups
 - `scripts/setup-dns.sh` — optional Cloudflare DNS configuration
+- `scripts/setup-zram.sh` — optional ZRAM configuration
 - `scripts/setup-configs.sh` — copies dotfiles
 
 ## After installation
 
-Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. If you configured Cloudflare DNS, verify it with `resolvectl status`.
+Log out and back in for group changes to take effect. If you switched to zsh, start a new login session. Verify optional DNS or ZRAM setup using the commands above.
