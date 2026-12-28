@@ -6,7 +6,7 @@ setup_zram() {
   echo "Creating ZRAM configuration..."
   "$SUDO_CMD" tee /etc/systemd/zram-generator.conf > /dev/null <<'EOF'
 [zram0]
-zram-size = ram
+zram-size = min(ram, 8192)
 compression-algorithm = zstd(level=1)
 swap-priority = 100
 EOF
@@ -37,7 +37,7 @@ EOF
   echo ""
   echo "ZRAM configured successfully!"
   echo "Configuration: /etc/systemd/zram-generator.conf"
-  echo "  - Size: 100% of RAM"
+  echo "  - Size: 50% of RAM"
   echo "  - Compression: zstd (level 1)"
   echo "  - Priority: 100"
   echo "Sysctl configuration: /etc/sysctl.d/99-zram.conf"
