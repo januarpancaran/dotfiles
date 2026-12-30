@@ -64,6 +64,7 @@ FEDORA_PACKAGES=(
   luciole
   mangohud
   mpv
+  ms-core-fonts
   nautilus
   neovim
   niri
