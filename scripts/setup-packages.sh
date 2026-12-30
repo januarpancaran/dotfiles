@@ -35,8 +35,6 @@ FEDORA_PACKAGES=(
   ghostty
   git
   gnome-control-center
-  gnome-keyring
-  gnome-keyring-pam
   golang
   google-noto-color-emoji-fonts
   google-noto-sans-cjk-fonts
@@ -73,6 +71,9 @@ FEDORA_PACKAGES=(
   nwg-look
   obs-studio
   onlyoffice-desktopeditors
+  oo7-daemon
+  oo7-portal
+  pam_oo7
   papers
   patch
   php
