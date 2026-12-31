@@ -23,7 +23,6 @@ FEDORA_PACKAGES=(
   dotnet-sdk-11.0
   falcond
   fastfetch
-  faugus-launcher
   fd-find
   ffmpeg
   ffmpegthumbnailer
