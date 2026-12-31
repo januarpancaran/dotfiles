@@ -58,6 +58,7 @@ FEDORA_PACKAGES=(
   kf6-qqc2-desktop-style
   less
   libnotify
+  libsecret
   loupe
   luciole
   mangohud
