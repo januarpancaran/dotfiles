@@ -48,7 +48,7 @@ FEDORA_PACKAGES=(
   gvfs-mtp
   gvfs-nfs
   gvfs-smb
-  helium-browser-bin
+  helium-bin
   htop
   java-latest-openjdk-devel
   jetbrainsmono-nerd-fonts
@@ -184,6 +184,9 @@ install_qt6ct_kde() {
 
 install_fedora_packages() {
   setup_onlyoffice_repo
+
+  echo "Enabling the Helium COPR repository..."
+  "$SUDO_CMD" dnf copr enable imput/helium -y
 
   echo "Installing Fedora packages using dnf..."
   "$SUDO_CMD" dnf upgrade -y
