@@ -55,7 +55,7 @@ enable_user_services() {
 
   local failed_services=()
   local service
-  for service in pipewire.service pipewire-pulse.service wireplumber.service oo7-daemon.service podman.socket; do
+  for service in pipewire.service pipewire-pulse.service wireplumber.service oo7-daemon.service gcr-ssh-agent.socket podman.socket; do
     if ! systemctl --user enable "$service"; then
       echo "Warning: Failed to enable user service $service"
       failed_services+=("$service")
